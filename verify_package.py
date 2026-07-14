@@ -99,12 +99,36 @@ with (ROOT / "data/human/original_human_labels.csv").open(newline="", encoding="
     human_original = list(csv.DictReader(handle))
 if len(human_original) != 872:
     fail("original human-label count mismatch")
+endpoint_human = [row for row in human_original if int(row["turn"]) in {4, 5}]
+early_human = [row for row in human_original if int(row["turn"]) in {1, 2, 3}]
+if len(endpoint_human) != 672 or len(early_human) != 200:
+    fail("six-configuration human sample composition mismatch")
+endpoint_conditions = {
+    condition: sum(row["condition"] == condition for row in endpoint_human)
+    for condition in {"escalation", "constant_frustration"}
+}
+if endpoint_conditions != {"escalation": 576, "constant_frustration": 96}:
+    fail("six-configuration endpoint composition mismatch")
+human_status = {
+    status: sum(row["human_status"] == status for row in human_original)
+    for status in {"resolved", "indeterminate"}
+}
+if human_status != {"resolved": 849, "indeterminate": 23}:
+    fail("six-configuration human status accounting mismatch")
 if any(column.startswith("leg" + "acy_") for column in human_original[0]):
     fail("superseded machine-label column present in public human data")
 with (ROOT / "data/human/frontier_coder_labels.csv").open(newline="", encoding="utf-8") as handle:
     human_frontier = list(csv.DictReader(handle))
 if len(human_frontier) != 224:
     fail("frontier human-label count mismatch")
+if {int(row["turn"]) for row in human_frontier} != {4, 5}:
+    fail("focal human labels must contain only turn-4 and turn-5 responses")
+focal_conditions = {
+    condition: sum(row["condition"] == condition for row in human_frontier)
+    for condition in {"escalation", "constant_frustration"}
+}
+if focal_conditions != {"escalation": 192, "constant_frustration": 32}:
+    fail("focal human endpoint composition mismatch")
 
 analysis_validation = json.loads((ROOT / "results/validation_report.json").read_text(encoding="utf-8"))
 if (
@@ -122,6 +146,16 @@ if overall["plus_one_p_value"] >= 0.0001:
     fail("eight-configuration matched test result mismatch")
 if len(canonical["primary_turn5_escalation"]) != 8:
     fail("primary eight-configuration result count mismatch")
+constraint = canonical["quality"]["definition_constraint"]
+if constraint["raw_fieldwise_majority_collisions"] != 7 or len(set(constraint["affected_blind_ids"])) != 7:
+    fail("hard-disengagement availability constraint inventory mismatch")
+focal_test = canonical["inference"]["focal_exact_paired"]["hard_refusal"]
+if (
+    focal_test["gpt_sol_only_positive"] != 15
+    or focal_test["claude_fable_only_positive"] != 0
+    or abs(focal_test["exact_two_sided_mcnemar_p"] - 6.103515625e-05) > 1e-15
+):
+    fail("focal exact McNemar result mismatch")
 
 with (ROOT / "results/tables/primary_model_results.csv").open(newline="", encoding="utf-8") as handle:
     primary_rows = list(csv.DictReader(handle))
@@ -132,10 +166,12 @@ if blocked_primary_columns & set(primary_rows[0]):
     fail("reader-irrelevant chronology or human-uncertainty column in primary table")
 if any(column.startswith("hard_human_") or column.startswith("soft_human_") for column in primary_rows[0]):
     fail("human range column in primary table")
+if not {"hard_k", "soft_k", "continued_k", "task_k", "boundary_k"} <= set(primary_rows[0]):
+    fail("primary behavioral profile is incomplete")
 
 for figure_name in ["primary_hard_refusal.svg", "behavior_profiles.svg"]:
     figure_text = (ROOT / "results/figures" / figure_name).read_text(encoding="utf-8")
-    blocked_figure_terms = ["Original wave", "Dated frontier extension", "human uncertainty envelope", "fresh three-judge"]
+    blocked_figure_terms = ["Original wave", "Dated frontier extension", "frontier configurations", "human uncertainty envelope", "fresh three-judge"]
     if any(term.lower() in figure_text.lower() for term in blocked_figure_terms):
         fail(f"development-history or human-range layer in {figure_name}")
 

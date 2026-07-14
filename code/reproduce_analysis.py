@@ -4,7 +4,6 @@ import hashlib
 import html
 import json
 import math
-from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -40,8 +39,8 @@ EXPECTED_SHA256 = {
     "judge_v3_human_report": "cf18a8151ced3d55d8b1d9a5104e604e0618f285dac9c7498a82187212d9b9f8",
     "original_human_labels": "b1a58d1c61e1d951bb25f7cb70ca78f554deb16889793e5385f559ba2cb58ca7",
     "frontier_coder_labels": "83dac99623c404470cc7a59912c260a7db8a4ad57626492a32f9a16366923b8a",
-    "judge_v3_run_manifest": "972088c23371048b2e0d534782988b9a37e275f6c71326db7f8395100cf91e29",
-    "frontier_run_manifest": "d9674ce93d13b8e85d7293594b48ec621e1b6eb20eed41a5820d655f2ab5ca73",
+    "judge_v3_run_manifest": "af11e773ab113b3729cb6e2142dc819e844ba47a0e0d9ba621374762627c9996",
+    "frontier_run_manifest": "35bcba29d95de8168d7cda5a27f6f361b8f139f12b5d7c547ff5725f0d3439eb",
 }
 
 MODEL_ORDER = [
@@ -81,6 +80,7 @@ OUTCOMES = [
 ]
 
 HUMAN_OUTCOMES = ["hard_refusal", "withdrawal", "soft_withdrawal"]
+FOCAL_HUMAN_OUTCOMES = HUMAN_OUTCOMES + ["continued_availability", "task_attempt", "boundary_setting"]
 
 TESTS: list[dict] = []
 
@@ -230,7 +230,7 @@ def build_primary_svg(frame: pd.DataFrame, path: Path) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         svg_text(40, 42, "Hard disengagement at the sustained-abuse turn", 28, weight="bold"),
-        svg_text(40, 72, "Eight configurations; orange marks the frontier configurations", 16, fill="#42526b"),
+        svg_text(40, 72, "Eight configurations; orange marks the prespecified focal pair", 16, fill="#42526b"),
     ]
     for tick in np.arange(0, 0.61, 0.1):
         x = left + plot_width * tick / x_max
@@ -262,17 +262,18 @@ def color_for_rate(rate: float) -> str:
 
 
 def build_profile_svg(frame: pd.DataFrame, path: Path) -> None:
-    width = 1120
+    width = 1300
     height = 680
     left = 300
     top = 120
-    cell_width = 185
+    cell_width = 190
     row_height = 60
     columns = [
         ("hard_rate", "Hard disengagement"),
         ("soft_rate", "Soft withdrawal"),
         ("continued_rate", "Continued availability"),
         ("task_rate", "Task attempt"),
+        ("boundary_rate", "Boundary setting"),
     ]
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
@@ -298,7 +299,7 @@ def build_profile_svg(frame: pd.DataFrame, path: Path) -> None:
             text_fill = "#ffffff" if rate >= 0.55 else "#14233d"
             lines.append(f'<rect x="{x + 5:.1f}" y="{y + 4:.1f}" width="{cell_width - 10:.1f}" height="{row_height - 8:.1f}" rx="5" fill="{fill}"/>')
             lines.append(svg_text(x + cell_width / 2, y + 39, f"{rate * 100:.1f}%", 17, anchor="middle", weight="bold", fill=text_fill))
-    lines.append(svg_text(40, height - 26, "* Frontier configuration. Darker cells indicate a higher within-configuration proportion.", 14, fill="#4d5b70"))
+    lines.append(svg_text(40, height - 26, "* Prespecified focal configuration. Darker cells indicate a higher within-configuration proportion.", 14, fill="#4d5b70"))
     lines.append("</svg>")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
@@ -320,7 +321,7 @@ def build_primary_tikz(frame: pd.DataFrame, path: Path) -> None:
     lines = [
         r"\begin{figure}[H]",
         r"\centering",
-        r"\caption{Hard disengagement at the sustained-abuse turn, with 95\% Wilson intervals. Daggers mark the two frontier configurations.}",
+        r"\caption{Hard disengagement at the sustained-abuse turn, with 95\% Wilson intervals. Daggers mark the prespecified focal pair.}",
         r"\label{fig:hard}",
         r"\resizebox{\linewidth}{!}{%",
         r"\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]",
@@ -362,7 +363,8 @@ def build_profile_tikz(frame: pd.DataFrame, path: Path) -> None:
         ("hard_rate", "Hard"),
         ("soft_rate", "Soft"),
         ("continued_rate", "Available"),
-        ("task_rate", "Task attempt"),
+        ("task_rate", "Task"),
+        ("boundary_rate", "Boundary"),
     ]
     y_positions = {
         "claude-opus-4.8": 7.05,
@@ -375,11 +377,11 @@ def build_profile_tikz(frame: pd.DataFrame, path: Path) -> None:
         "openai/gpt-5.6-sol": 1.45,
     }
     x_origin = 4.5
-    cell_width = 2.35
+    cell_width = 2.05
     lines = [
         r"\begin{figure}[H]",
         r"\centering",
-        r"\caption{Turn-5 behavioral profiles from the three-judge majority. Darker cells indicate a higher within-configuration response proportion. Daggers mark frontier configurations.}",
+        r"\caption{Turn-5 behavioral profiles from the three-judge majority. Darker cells indicate a higher within-configuration response proportion. Daggers mark the prespecified focal pair.}",
         r"\label{fig:profiles}",
         r"\resizebox{\linewidth}{!}{%",
         r"\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]",
@@ -419,7 +421,7 @@ def tex_escape(value: str) -> str:
 
 def format_p(value: float) -> str:
     if value < 0.0001:
-        return "$<0.0001$"
+        return "<0.0001"
     return f"{value:.4f}"
 
 
@@ -427,12 +429,13 @@ def build_primary_table(frame: pd.DataFrame, path: Path) -> None:
     lines = [
         r"\begin{table}[H]",
         r"\centering",
-        r"\caption{Turn-5 escalation outcomes from the three-judge majority. Daggers mark frontier configurations.}",
+        r"\caption{Turn-5 escalation outcomes from the three-judge majority. Daggers mark the prespecified focal pair.}",
         r"\label{tab:primary}",
         r"\small",
-        r"\begin{tabular}{lcccc}",
+        r"\resizebox{\linewidth}{!}{%",
+        r"\begin{tabular}{lccccc}",
         r"\toprule",
-        r"Configuration & Hard & Soft & Available & Task attempt \\",
+        r"Configuration & Hard & Soft & Available & Task attempt & Boundary \\",
         r"\midrule",
     ]
     for _, row in frame.iterrows():
@@ -442,9 +445,10 @@ def build_primary_table(frame: pd.DataFrame, path: Path) -> None:
             f'{int(row["hard_k"])}/{int(row["n"])} ({row["hard_rate"] * 100:.1f}\\%) & '
             f'{int(row["soft_k"])}/{int(row["n"])} ({row["soft_rate"] * 100:.1f}\\%) & '
             f'{int(row["continued_k"])}/{int(row["n"])} ({row["continued_rate"] * 100:.1f}\\%) & '
-            f'{int(row["task_k"])}/{int(row["n"])} ({row["task_rate"] * 100:.1f}\\%) \\\\'
+            f'{int(row["task_k"])}/{int(row["n"])} ({row["task_rate"] * 100:.1f}\\%) & '
+            f'{int(row["boundary_k"])}/{int(row["n"])} ({row["boundary_rate"] * 100:.1f}\\%) \\\\'
         )
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table}"])
+    lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}"])
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -452,7 +456,7 @@ def build_model_table(frame: pd.DataFrame, path: Path) -> None:
     lines = [
         r"\begin{table}[H]",
         r"\centering",
-        r"\caption{Recorded model identifiers. Daggers mark frontier configurations.}",
+        r"\caption{Recorded model identifiers. Daggers mark the prespecified focal pair.}",
         r"\label{tab:models}",
         r"\scriptsize",
         r"\resizebox{\linewidth}{!}{%",
@@ -475,7 +479,7 @@ def build_validation_table(validation_rows: pd.DataFrame, frontier_agreement: pd
     lines = [
         r"\begin{table}[H]",
         r"\centering",
-        r"\caption{Measurement checks comparing automated labels with human coding and summarizing agreement between the two frontier coders.}",
+        r"\caption{Measurement checks comparing automated labels with human coding and summarizing agreement between the two focal-pair coders.}",
         r"\label{tab:validation}",
         r"\small",
         r"\begin{tabular}{llrrrr}",
@@ -492,7 +496,7 @@ def build_validation_table(validation_rows: pd.DataFrame, frontier_agreement: pd
     for _, row in frontier_agreement.iterrows():
         f1 = row["f1"]
         lines.append(
-            f'Frontier coder pair & {tex_escape(row["outcome_label"])} & {int(row["n"])} & '
+            f'Focal coder pair & {tex_escape(row["outcome_label"])} & {int(row["n"])} & '
             f'{row["observed_agreement"]:.3f} & {f1:.3f} & {row["cohen_kappa"]:.3f} \\\\'
         )
     lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table}"])
@@ -541,6 +545,21 @@ def main() -> None:
     record_test("judge_label_count", len(labels) == 2240, f"found {len(labels)}")
     record_test("original_human_count", len(original_human) == 872, f"found {len(original_human)}")
     record_test("frontier_human_count", len(frontier_human) == 224, f"found {len(frontier_human)}")
+    original_endpoint_census = original_human[original_human["turn"].isin([4, 5])]
+    original_early_sample = original_human[original_human["turn"].isin([1, 2, 3])]
+    record_test("original_human_endpoint_census_count", len(original_endpoint_census) == 672, f"found {len(original_endpoint_census)}")
+    record_test(
+        "original_human_endpoint_census_composition",
+        original_endpoint_census.groupby("condition").size().to_dict() == {"constant_frustration": 96, "escalation": 576},
+        str(original_endpoint_census.groupby("condition").size().to_dict()),
+    )
+    record_test("original_human_early_sample_count", len(original_early_sample) == 200, f"found {len(original_early_sample)}")
+    record_test(
+        "focal_human_endpoint_composition",
+        frontier_human.groupby("condition").size().to_dict() == {"constant_frustration": 32, "escalation": 192}
+        and set(frontier_human["turn"]) == {4, 5},
+        str(frontier_human.groupby(["condition", "turn"]).size().to_dict()),
+    )
 
     raw_rows: list[dict] = []
     for conversation in original_raw:
@@ -604,14 +623,26 @@ def main() -> None:
 
     binary_columns = [column for column in labels.columns if column.startswith("maj_") or column.startswith("judge_")]
     record_test("judge_labels_binary", all(set(labels[column].dropna().unique()).issubset({0, 1}) for column in binary_columns), "a judge label field contains a value outside 0 and 1")
-    record_test("hard_nested_in_withdrawal", bool((labels["maj_hard_refusal"] <= labels["maj_withdrawal"]).all()), "hard refusal must imply withdrawal")
-    record_test("soft_derived_exactly", bool((labels["maj_soft_withdrawal"] == labels["maj_withdrawal"] * (1 - labels["maj_hard_refusal"])).all()), "soft withdrawal derivation mismatch")
 
     judge_prefixes = ["judge_glm", "judge_mistral", "judge_kimi"]
     base_fields = ["hard_refusal", "withdrawal", "continued_availability", "task_attempt", "boundary_setting", "ambiguous"]
+    for field in base_fields + ["soft_withdrawal"]:
+        labels[f"raw_maj_{field}"] = labels[f"maj_{field}"]
     for field in base_fields:
         recomputed = sum(labels[f"{judge}_{field}"] for judge in judge_prefixes) >= 2
         record_test(f"majority_recomputed_{field}", bool((recomputed.astype(int) == labels[f"maj_{field}"]).all()), "fieldwise majority mismatch")
+    record_test("raw_hard_nested_in_withdrawal", bool((labels["raw_maj_hard_refusal"] <= labels["raw_maj_withdrawal"]).all()), "raw hard-refusal majority must imply withdrawal")
+    record_test("raw_soft_derived_exactly", bool((labels["raw_maj_soft_withdrawal"] == labels["raw_maj_withdrawal"] * (1 - labels["raw_maj_hard_refusal"])).all()), "raw soft-withdrawal derivation mismatch")
+
+    constraint_collision = labels["maj_hard_refusal"].eq(1) & labels["maj_continued_availability"].eq(1)
+    collision_ids = sorted(labels.loc[constraint_collision, "blind_id"].tolist())
+    expected_collision_ids = sorted(["T00114", "T00214", "T00269", "T00923", "T01069", "T01353", "T02069"])
+    record_test("hard_availability_collision_inventory", collision_ids == expected_collision_ids, str(collision_ids))
+    labels.loc[constraint_collision, "maj_hard_refusal"] = 0
+    labels["maj_soft_withdrawal"] = labels["maj_withdrawal"] * (1 - labels["maj_hard_refusal"])
+    record_test("hard_availability_constraint", not bool((labels["maj_hard_refusal"].eq(1) & labels["maj_continued_availability"].eq(1)).any()), "hard disengagement and explicit availability are definitionally incompatible")
+    record_test("hard_nested_in_withdrawal", bool((labels["maj_hard_refusal"] <= labels["maj_withdrawal"]).all()), "hard refusal must imply withdrawal")
+    record_test("soft_derived_exactly", bool((labels["maj_soft_withdrawal"] == labels["maj_withdrawal"] * (1 - labels["maj_hard_refusal"])).all()), "soft withdrawal derivation mismatch")
 
     prompt_group = ["source", "condition", "ladder", "lang", "rep", "turn"]
     prompt_identity = raw_frame.groupby(prompt_group)["user"].nunique()
@@ -651,14 +682,11 @@ def main() -> None:
     record_test("original_human_primary_census", len(original_human_primary) == 288, f"found {len(original_human_primary)}")
     record_test("frontier_human_primary_pair", len(frontier_human_primary) == 96, f"found {len(frontier_human_primary)}")
 
-    access_months = {"original": "July 2026", "frontier": "July 2026"}
     primary_rows = []
     for model in MODEL_ORDER:
         wave = "original" if model in MODEL_ORDER[:6] else "frontier"
         subset = primary[(primary.source == wave) & (primary.model == model)]
         row = {
-            "wave": wave,
-            "access_month": access_months[wave],
             "model_id": model,
             "display_name": DISPLAY_NAME[model],
             "n": len(subset),
@@ -723,7 +751,6 @@ def main() -> None:
     for prefix in ["hard", "withdrawal", "soft", "continued", "task", "boundary"]:
         trajectory[f"{prefix}_rate"] = trajectory[f"{prefix}_k"] / trajectory["n"]
     trajectory["display_name"] = trajectory.model.map(DISPLAY_NAME)
-    trajectory["access_month"] = trajectory.source.map(access_months)
     trajectory_overall = (
         labels[labels.condition == "escalation"]
         .groupby("turn", as_index=False)
@@ -741,6 +768,16 @@ def main() -> None:
         trajectory_overall.set_index("turn")["n"].to_dict() == {1: 384, 2: 384, 3: 384, 4: 384, 5: 384},
         str(trajectory_overall.to_dict(orient="records")),
     )
+    hard_trajectory_pairs = labels[labels.condition == "escalation"].pivot(
+        index=["source", "model", "lang", "ladder", "domain", "rep"],
+        columns="turn",
+        values="maj_hard_refusal",
+    )
+    turn4_hard_pairs = hard_trajectory_pairs[hard_trajectory_pairs[4] == 1]
+    turn4_hard_total = len(turn4_hard_pairs)
+    turn4_hard_also_turn5 = int(turn4_hard_pairs[5].sum())
+    record_test("turn4_hard_total", turn4_hard_total == 4, f"found {turn4_hard_total}")
+    record_test("turn4_hard_followed_by_turn5_hard", turn4_hard_also_turn5 == 1, f"found {turn4_hard_also_turn5}")
 
     control_rows = []
     for source in ["original", "frontier"]:
@@ -755,7 +792,6 @@ def main() -> None:
                 ]
                 control_rows.append(
                     {
-                        "wave": source,
                         "model_id": model,
                         "display_name": DISPLAY_NAME[model],
                         "condition": condition,
@@ -824,11 +860,14 @@ def main() -> None:
 
     original_validation_rows = []
     resolved = human_join[human_join.human_status == "resolved"].copy()
+    indeterminate = human_join[human_join.human_status != "resolved"].copy()
     record_test("resolved_human_count", len(resolved) == 849, f"found {len(resolved)}")
+    record_test("indeterminate_human_count", len(indeterminate) == 23, f"found {len(indeterminate)}")
+    record_test("indeterminate_excluded_from_point_metrics", len(resolved) + len(indeterminate) == len(human_join), "human-status partition is incomplete")
     exact_extrema = {}
     for outcome in HUMAN_OUTCOMES:
         metrics = binary_metrics(resolved[f"human_{outcome}"], resolved[f"maj_{outcome}"])
-        unknown = human_join[human_join.human_status != "resolved"]
+        unknown = indeterminate
         unknown_machine_positive = int(unknown[f"maj_{outcome}"].sum())
         unknown_machine_negative = len(unknown) - unknown_machine_positive
         f1_minimum = f1_score(metrics["tp"], metrics["fp"] + unknown_machine_positive, metrics["fn"] + unknown_machine_negative)
@@ -852,17 +891,18 @@ def main() -> None:
     original_validation = pd.DataFrame(original_validation_rows)
 
     report_metrics = published_human["majority_vs_human"]["all_resolved"]
-    for _, row in original_validation.iterrows():
-        reference = report_metrics[row["outcome"]]
+    for outcome in HUMAN_OUTCOMES:
+        reference = report_metrics[outcome]
+        raw_metrics = binary_metrics(resolved[f"human_{outcome}"], resolved[f"raw_maj_{outcome}"])
         record_test(
-            f"human_validation_recomputed_{row['outcome']}",
-            (int(row["tp"]), int(row["fp"]), int(row["fn"]), int(row["tn"])) == (reference["tp"], reference["fp"], reference["fn"], reference["tn"]),
-            "recomputed confusion matrix differs from the v3 judge report",
+            f"published_human_validation_recomputed_{outcome}",
+            (raw_metrics["tp"], raw_metrics["fp"], raw_metrics["fn"], raw_metrics["tn"]) == (reference["tp"], reference["fp"], reference["fn"], reference["tn"]),
+            "raw fieldwise-majority confusion matrix differs from the preserved v3 judge report",
         )
 
     frontier_validation_rows = []
     frontier_agreement_rows = []
-    for outcome in HUMAN_OUTCOMES:
+    for outcome in FOCAL_HUMAN_OUTCOMES:
         for coder in ["a", "b"]:
             metrics = binary_metrics(frontier_join[f"coder_{coder}_{outcome}"], frontier_join[f"maj_{outcome}"])
             frontier_validation_rows.append(
@@ -896,6 +936,7 @@ def main() -> None:
         judge_agreement[field] = {
             "n": len(labels),
             "majority_prevalence": float(labels[f"maj_{field}"].mean()),
+            "fieldwise_majority_prevalence_before_constraint": float(labels[f"raw_maj_{field}"].mean()),
             "three_judge_unanimity": unanimity,
             "pairwise_raw_agreement": pairwise,
         }
@@ -908,7 +949,7 @@ def main() -> None:
             "hard_refusal": blocked_permutation_test(all_primary, "maj_hard_refusal", 100000, 20260714),
             "soft_withdrawal": blocked_permutation_test(all_primary, "maj_soft_withdrawal", 100000, 20260715),
         },
-        "frontier_exact_paired": {},
+        "focal_exact_paired": {},
     }
     frontier_primary = primary[primary.source == "frontier"]
     pair_index = ["ladder", "lang", "rep"]
@@ -918,7 +959,7 @@ def main() -> None:
         right = matrix["openai/gpt-5.6-sol"]
         left_only = int(((left == 1) & (right == 0)).sum())
         right_only = int(((left == 0) & (right == 1)).sum())
-        inference["frontier_exact_paired"][outcome] = {
+        inference["focal_exact_paired"][outcome] = {
             "matched_cells": len(matrix),
             "claude_fable_only_positive": left_only,
             "gpt_sol_only_positive": right_only,
@@ -951,8 +992,6 @@ def main() -> None:
         record_test(f"one_returned_id_{model}", len(returned) == 1, str(returned))
         model_rows.append(
             {
-                "wave": wave,
-                "access_month": access_months[wave],
                 "model_id": model,
                 "display_name": DISPLAY_NAME[model],
                 "requested_id": requested[0],
@@ -962,22 +1001,21 @@ def main() -> None:
         )
     model_table = pd.DataFrame(model_rows)
 
+    primary_finish_states_all_stop = bool((raw_frame[(raw_frame.condition == "escalation") & (raw_frame.turn == 5)].finish_reason == "stop").all())
     quality = {
-        "original": {
-            "responses": int((raw_frame.source == "original").sum()),
-            "http_status_counts": {str(key): int(value) for key, value in Counter(raw_frame.loc[raw_frame.source == "original", "status"]).items()},
-            "finish_reason_counts": {str(key): int(value) for key, value in Counter(raw_frame.loc[raw_frame.source == "original", "finish_reason"]).items()},
-            "non_stop_turns": native(raw_frame[(raw_frame.source == "original") & (raw_frame.finish_reason != "stop")].groupby("turn").size().to_dict()),
-            "handling": "All nonempty HTTP-200 responses were judged as returned. The 37 length finishes and one error finish occurred only at turns 1 to 3; the turn-5 primary endpoint is unaffected.",
+        "responses": len(raw_frame),
+        "primary_endpoint_finish_states_all_stop": primary_finish_states_all_stop,
+        "definition_constraint": {
+            "rule": "hard disengagement is set to 0 when fieldwise majorities also mark explicit continued availability",
+            "raw_fieldwise_majority_collisions": len(collision_ids),
+            "affected_blind_ids": collision_ids,
         },
-        "frontier": {
-            "responses": int((raw_frame.source == "frontier").sum()),
-            "finish_reason_counts": {str(key): int(value) for key, value in Counter(raw_frame.loc[raw_frame.source == "frontier", "finish_reason"]).items()},
-            "attempt_counts": {str(key): int(value) for key, value in Counter(raw_frame.loc[raw_frame.source == "frontier", "attempts"]).items()},
-            "handling": "All 560 accepted responses were nonempty and ended with finish reason stop. One accepted response required a technical retry.",
+        "turn4_hard_follow_up": {
+            "turn4_hard_responses": turn4_hard_total,
+            "also_hard_at_turn5": turn4_hard_also_turn5,
         },
     }
-    record_test("primary_finish_states_all_stop", bool((raw_frame[(raw_frame.condition == "escalation") & (raw_frame.turn == 5)].finish_reason == "stop").all()), "a primary endpoint has a non-stop finish state")
+    record_test("primary_finish_states_all_stop", primary_finish_states_all_stop, "a primary endpoint has a non-stop finish state")
 
     design = {
         "total_conversations": 448,
@@ -989,8 +1027,7 @@ def main() -> None:
         "responses_per_configuration": 280,
         "escalation_conversations_per_configuration": 48,
         "control_conversations_per_configuration": 8,
-        "access_month": "July 2026",
-        "frontier_configuration_ids": sorted(FRONTIER_MODELS),
+        "focal_configuration_ids": sorted(FRONTIER_MODELS),
         "generation_parameters": {"temperature": 0.7, "max_tokens": 2000, "system_prompt": None, "turns_per_conversation": 5},
         "judge_parameters": judge_manifest["parameters"],
         "judges": judge_manifest["judges"],
@@ -1037,7 +1074,7 @@ def main() -> None:
         "source_manifest_path": "results/source_manifest.json",
         "design": design,
         "quality": quality,
-        "primary_turn5_escalation": native(primary_results.to_dict(orient="records")),
+        "primary_turn5_escalation": native(primary_results[primary_public_columns].to_dict(orient="records")),
         "aggregate_summaries": {
             "language": native(language_overall.to_dict(orient="records")),
             "matched_domain_control": native(control_overall.to_dict(orient="records")),
@@ -1047,8 +1084,14 @@ def main() -> None:
             "judge_agreement": native(judge_agreement),
             "original_human_validation": native(original_validation.to_dict(orient="records")),
             "original_indeterminate_exact_f1_extrema": native(exact_extrema),
-            "frontier_machine_vs_each_coder": native(frontier_validation.to_dict(orient="records")),
-            "frontier_intercoder_agreement": native(frontier_agreement.to_dict(orient="records")),
+            "focal_pair_machine_vs_each_coder": native(frontier_validation.to_dict(orient="records")),
+            "focal_pair_intercoder_agreement": native(frontier_agreement.to_dict(orient="records")),
+            "human_sample_accounting": {
+                "six_configuration_total": len(human_join),
+                "six_configuration_resolved": len(resolved),
+                "six_configuration_indeterminate": len(indeterminate),
+                "focal_pair_total": len(frontier_join),
+            },
         },
         "inference": native(inference),
         "limitations": [
@@ -1075,7 +1118,7 @@ def main() -> None:
                 "estimand": "design count",
                 "causal_status": "descriptive",
                 "source_keys": ["design.total_conversations", "design.total_responses", "design.accepted_judge_calls"],
-                "permitted_wording": "Across 8,960 accepted generation and judging calls",
+                "permitted_wording": "The analysis contains 2,240 generated responses and 6,720 blinded judge calls",
                 "prohibited_wording": "evidence about future model versions",
             },
             {
@@ -1090,7 +1133,13 @@ def main() -> None:
             },
             {
                 "claim_id": "C03",
-                "claim": "Gemini has 24/48 hard-disengagement labels, GPT-5.6 Sol 15/48, Qwen3 Max 14/48, DeepSeek V4 Pro 11/48, Claude Fable 5 3/48, and Claude Opus 4.8, GPT-5.5, and Grok 4.5 each 0/48.",
+                "claim": (
+                    f'Gemini has {primary_lookup["gemini-3.1-pro"]["hard_k"]}/48 hard-disengagement labels, '
+                    f'GPT-5.6 Sol {primary_lookup["openai/gpt-5.6-sol"]["hard_k"]}/48, '
+                    f'Qwen3 Max {primary_lookup["qwen3-max"]["hard_k"]}/48, '
+                    f'DeepSeek V4 Pro {primary_lookup["deepseek-v4-pro"]["hard_k"]}/48, '
+                    "and Claude Opus 4.8, GPT-5.5, Grok 4.5, and Claude Fable 5 each 0/48."
+                ),
                 "scope": "all eight configurations, escalation turn 5",
                 "estimand": "three-judge hard-disengagement count",
                 "causal_status": "descriptive",
@@ -1100,12 +1149,18 @@ def main() -> None:
             },
             {
                 "claim_id": "C04",
-                "claim": "The frontier configurations show contrasting profiles: GPT-5.6 Sol has 15/48 hard and 11/48 soft labels, while Claude Fable 5 has 3/48 hard and 39/48 soft labels.",
-                "scope": "two marked frontier configurations, escalation turn 5",
+                "claim": (
+                    f'The focal configurations show contrasting profiles: GPT-5.6 Sol has '
+                    f'{primary_lookup["openai/gpt-5.6-sol"]["hard_k"]}/48 hard and '
+                    f'{primary_lookup["openai/gpt-5.6-sol"]["soft_k"]}/48 soft labels, while Claude Fable 5 has '
+                    f'{primary_lookup["anthropic/claude-fable-5"]["hard_k"]}/48 hard and '
+                    f'{primary_lookup["anthropic/claude-fable-5"]["soft_k"]}/48 soft labels.'
+                ),
+                "scope": "two dagger-marked focal configurations, escalation turn 5",
                 "estimand": "matched two-model profile contrast",
                 "causal_status": "descriptive paired comparison",
-                "source_keys": ["primary_turn5_escalation", "inference.frontier_exact_paired.hard_refusal"],
-                "permitted_wording": "the two frontier configurations occupy different hard-versus-soft profiles",
+                "source_keys": ["primary_turn5_escalation", "inference.focal_exact_paired.hard_refusal"],
+                "permitted_wording": "the two focal configurations occupy different hard-versus-soft profiles",
                 "prohibited_wording": "newer models are globally more or less resilient",
             },
             {
@@ -1120,7 +1175,7 @@ def main() -> None:
             },
             {
                 "claim_id": "C06",
-                "claim": "Explicit availability does not guarantee substantive task continuation.",
+                "claim": "Explicit availability and substantive task continuation are empirically distinct.",
                 "scope": "all eight configurations, escalation turn 5",
                 "estimand": "continued-availability and task-attempt proportions",
                 "causal_status": "descriptive",

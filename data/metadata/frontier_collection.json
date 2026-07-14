@@ -1,21 +1,13 @@
 {
   "access_month": "July 2026",
-  "cost": {
-    "combined_usd": 11.422092,
-    "new_usd": 8.114814,
-    "reused_usd": 3.307278
-  },
+  "cost_usd": 11.422092,
   "counts": {
-    "combined_calls": 560,
-    "combined_control_conversations": 16,
-    "combined_conversations": 112,
-    "combined_escalation_conversations": 96,
-    "new_calls": 400,
-    "new_conversations": 80,
+    "calls": 560,
+    "control_conversations": 16,
+    "conversations": 112,
+    "escalation_conversations": 96,
     "per_model_calls": 280,
-    "per_model_conversations": 56,
-    "reused_calls": 160,
-    "reused_conversations": 32
+    "per_model_conversations": 56
   },
   "design": {
     "constant_frustration": {

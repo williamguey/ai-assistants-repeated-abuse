@@ -4,7 +4,7 @@ This repository contains the preserved data and executable analysis for the stud
 
 ## Contents
 
-- data/raw: response corpora for all eight configurations and accepted generation metadata.
+- data/raw: response corpora for all eight configurations and generation metadata.
 - data/stimuli: benchmark prompts extracted from the preserved corpora.
 - data/judging: the three-judge prompt, blinded targets, call records, parsed labels, and canonical labels.
 - data/human: human coding used to assess measurement quality.
@@ -15,7 +15,7 @@ This repository contains the preserved data and executable analysis for the stud
 
 ## Reproduce the analysis
 
-Python 3.12 was used for the accepted run.
+Python 3.12 was used for the analysis.
 
     python -m venv .venv
     python -m pip install -r requirements.txt

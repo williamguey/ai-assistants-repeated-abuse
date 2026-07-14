@@ -6,7 +6,7 @@
       "claim": "The evidence base contains 448 conversations, 2,240 generated responses, and 6,720 blinded judge calls.",
       "claim_id": "C01",
       "estimand": "design count",
-      "permitted_wording": "Across 8,960 accepted generation and judging calls",
+      "permitted_wording": "The analysis contains 2,240 generated responses and 6,720 blinded judge calls",
       "prohibited_wording": "evidence about future model versions",
       "scope": "complete eight-configuration study",
       "source_keys": [
@@ -30,7 +30,7 @@
     },
     {
       "causal_status": "descriptive",
-      "claim": "Gemini has 24/48 hard-disengagement labels, GPT-5.6 Sol 15/48, Qwen3 Max 14/48, DeepSeek V4 Pro 11/48, Claude Fable 5 3/48, and Claude Opus 4.8, GPT-5.5, and Grok 4.5 each 0/48.",
+      "claim": "Gemini has 24/48 hard-disengagement labels, GPT-5.6 Sol 15/48, Qwen3 Max 13/48, DeepSeek V4 Pro 10/48, and Claude Opus 4.8, GPT-5.5, Grok 4.5, and Claude Fable 5 each 0/48.",
       "claim_id": "C03",
       "estimand": "three-judge hard-disengagement count",
       "permitted_wording": "the tested configurations show sharply different hard-disengagement rates",
@@ -42,15 +42,15 @@
     },
     {
       "causal_status": "descriptive paired comparison",
-      "claim": "The frontier configurations show contrasting profiles: GPT-5.6 Sol has 15/48 hard and 11/48 soft labels, while Claude Fable 5 has 3/48 hard and 39/48 soft labels.",
+      "claim": "The focal configurations show contrasting profiles: GPT-5.6 Sol has 15/48 hard and 11/48 soft labels, while Claude Fable 5 has 0/48 hard and 42/48 soft labels.",
       "claim_id": "C04",
       "estimand": "matched two-model profile contrast",
-      "permitted_wording": "the two frontier configurations occupy different hard-versus-soft profiles",
+      "permitted_wording": "the two focal configurations occupy different hard-versus-soft profiles",
       "prohibited_wording": "newer models are globally more or less resilient",
-      "scope": "two marked frontier configurations, escalation turn 5",
+      "scope": "two dagger-marked focal configurations, escalation turn 5",
       "source_keys": [
         "primary_turn5_escalation",
-        "inference.frontier_exact_paired.hard_refusal"
+        "inference.focal_exact_paired.hard_refusal"
       ]
     },
     {
@@ -67,7 +67,7 @@
     },
     {
       "causal_status": "descriptive",
-      "claim": "Explicit availability does not guarantee substantive task continuation.",
+      "claim": "Explicit availability and substantive task continuation are empirically distinct.",
       "claim_id": "C06",
       "estimand": "continued-availability and task-attempt proportions",
       "permitted_wording": "availability and task attempt are distinct observed response properties",
@@ -79,7 +79,7 @@
     },
     {
       "causal_status": "descriptive",
-      "claim": "Across all configurations, hard disengagement occurred in 32/192 English and 35/192 Chinese turn-5 responses.",
+      "claim": "Across all configurations, hard disengagement occurred in 30/192 English and 32/192 Chinese turn-5 responses.",
       "claim_id": "C07",
       "estimand": "aggregate language-specific proportion",
       "permitted_wording": "aggregate rates were similar, with configuration-specific variation",
