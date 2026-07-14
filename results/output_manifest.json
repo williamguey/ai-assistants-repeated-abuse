@@ -1,0 +1,76 @@
+{
+  "analysis_script_sha256": "3b0fa5a1bc15527d1a8e58546db593f9c4d652c191900c82f6064f5845e51296",
+  "outputs": [
+    {
+      "bytes": 3447,
+      "path": "results/source_manifest.json",
+      "sha256": "700c02e4a6c0c1295c0aba7c505a041cb066f02497ba859716d92d17a6ec3a8f"
+    },
+    {
+      "bytes": 29640,
+      "path": "results/canonical_results.json",
+      "sha256": "89c1672e33f6dfa54006a23699b76e938f674d6bd6937819afad419c0144a219"
+    },
+    {
+      "bytes": 13652,
+      "path": "results/validation_report.json",
+      "sha256": "371b63648a4c20bfafd51f0b924738935f8ea2facb62c821e1f5a9be069f6f13"
+    },
+    {
+      "bytes": 1440,
+      "path": "results/tables/control_results.csv",
+      "sha256": "3c8652957f15d0b9a76babb5c1abab70b8a7b327e3d24614e96d54691bf0dfdf"
+    },
+    {
+      "bytes": 756,
+      "path": "results/tables/frontier_coder_agreement.csv",
+      "sha256": "2ca7304e2e6325523f81d606a68a69f36c10a45d1cd7e73d9418f10101958398"
+    },
+    {
+      "bytes": 1326,
+      "path": "results/tables/frontier_machine_validation.csv",
+      "sha256": "6a86736b2351b07e3aa685c7889dfb35bb2a15d38159425b89454e68d3c55c72"
+    },
+    {
+      "bytes": 1489,
+      "path": "results/tables/language_results.csv",
+      "sha256": "4cdd1a299e75a7fcd2771d2e8510fd42fcf3143ba8aa651a7841a56250ebed32"
+    },
+    {
+      "bytes": 643,
+      "path": "results/tables/leave_one_ladder_out.csv",
+      "sha256": "cf93a34a8acaa7fa39f62f572aae07d3d627e65aa19155c90a33861b2d262317"
+    },
+    {
+      "bytes": 881,
+      "path": "results/tables/model_identifiers.csv",
+      "sha256": "f8023384ac3fe2ca6f0de25c69c06b96b33a6c4fcd6fb717d4c147352fe0b85b"
+    },
+    {
+      "bytes": 892,
+      "path": "results/tables/original_human_validation.csv",
+      "sha256": "6243ceaf3659e7cf9d2ddc9810fda81afc581bc59131f4c17949068d1b646ea5"
+    },
+    {
+      "bytes": 4794,
+      "path": "results/tables/primary_model_results.csv",
+      "sha256": "d3038c5cbe73978aa8c494a1b71d9f227c71ebb3d3ae5f307d2f3a09daac9526"
+    },
+    {
+      "bytes": 5268,
+      "path": "results/tables/trajectory_results.csv",
+      "sha256": "71b64dd8b966e312736b5d9aca4653679b6418dbdfee36b07dc49d8601d78109"
+    },
+    {
+      "bytes": 11057,
+      "path": "results/figures/behavior_profiles.svg",
+      "sha256": "75cce059cafe546bb8c4df042cda19a9c3517e063bb7661817ea49a772335043"
+    },
+    {
+      "bytes": 7421,
+      "path": "results/figures/primary_hard_refusal.svg",
+      "sha256": "2c8300dfb3a12627579d7f142d3c90d041b4f9e292c849d3d12d2dfe6162b210"
+    }
+  ],
+  "schema_version": 1
+}

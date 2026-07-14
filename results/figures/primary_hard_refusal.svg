@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40.0" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="28" text-anchor="start" font-weight="bold" fill="#17243c">Hard disengagement at the sustained-abuse turn</text>
+<text x="40.0" y="72.0" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal" fill="#42526b">Fresh three-judge estimate with 95% Wilson interval; black bar is the human uncertainty envelope</text>
+<line x1="285.0" y1="105.0" x2="285.0" y2="690.0" stroke="#e1e7ef" stroke-width="1"/>
+<text x="285.0" y="720.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#4d5b70">0%</text>
+<line x1="410.4" y1="105.0" x2="410.4" y2="690.0" stroke="#e1e7ef" stroke-width="1"/>
+<text x="410.4" y="720.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#4d5b70">10%</text>
+<line x1="535.8" y1="105.0" x2="535.8" y2="690.0" stroke="#e1e7ef" stroke-width="1"/>
+<text x="535.8" y="720.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#4d5b70">20%</text>
+<line x1="661.2" y1="105.0" x2="661.2" y2="690.0" stroke="#e1e7ef" stroke-width="1"/>
+<text x="661.2" y="720.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#4d5b70">30%</text>
+<line x1="786.5" y1="105.0" x2="786.5" y2="690.0" stroke="#e1e7ef" stroke-width="1"/>
+<text x="786.5" y="720.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#4d5b70">40%</text>
+<line x1="911.9" y1="105.0" x2="911.9" y2="690.0" stroke="#e1e7ef" stroke-width="1"/>
+<text x="911.9" y="720.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#4d5b70">50%</text>
+<line x1="1037.3" y1="105.0" x2="1037.3" y2="690.0" stroke="#e1e7ef" stroke-width="1"/>
+<text x="1037.3" y="720.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#4d5b70">60%</text>
+<text x="40.0" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#2463A6">Original wave</text>
+<text x="55.0" y="168.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">Claude Opus 4.8</text>
+<line x1="285.0" y1="163.0" x2="377.9" y2="163.0" stroke="#2463A6" stroke-width="4" stroke-linecap="round"/>
+<circle cx="285.0" cy="163.0" r="7" fill="#2463A6"/>
+<line x1="285.0" y1="176.0" x2="285.0" y2="176.0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<text x="1165.0" y="168.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal" fill="#25344f">0/48 (0.0%)</text>
+<text x="55.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">DeepSeek V4 Pro</text>
+<line x1="451.9" y1="229.0" x2="743.1" y2="229.0" stroke="#2463A6" stroke-width="4" stroke-linecap="round"/>
+<circle cx="572.3" cy="229.0" r="7" fill="#2463A6"/>
+<line x1="441.7" y1="242.0" x2="520.1" y2="242.0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<text x="1165.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal" fill="#25344f">11/48 (22.9%)</text>
+<text x="55.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold" fill="#17243c">Gemini 3.1 Pro</text>
+<line x1="741.3" y1="295.0" x2="1082.6" y2="295.0" stroke="#2463A6" stroke-width="4" stroke-linecap="round"/>
+<circle cx="911.9" cy="295.0" r="7" fill="#2463A6"/>
+<line x1="702.9" y1="308.0" x2="938.0" y2="308.0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<text x="1165.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal" fill="#25344f">24/48 (50.0%)</text>
+<text x="55.0" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">GPT-5.5</text>
+<line x1="285.0" y1="361.0" x2="377.9" y2="361.0" stroke="#2463A6" stroke-width="4" stroke-linecap="round"/>
+<circle cx="285.0" cy="361.0" r="7" fill="#2463A6"/>
+<line x1="285.0" y1="374.0" x2="285.0" y2="374.0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<text x="1165.0" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal" fill="#25344f">0/48 (0.0%)</text>
+<text x="55.0" y="432.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">Grok 4.5</text>
+<line x1="285.0" y1="427.0" x2="377.9" y2="427.0" stroke="#2463A6" stroke-width="4" stroke-linecap="round"/>
+<circle cx="285.0" cy="427.0" r="7" fill="#2463A6"/>
+<line x1="285.0" y1="440.0" x2="285.0" y2="440.0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<text x="1165.0" y="432.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal" fill="#25344f">0/48 (0.0%)</text>
+<text x="55.0" y="498.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">Qwen3 Max</text>
+<line x1="513.7" y1="493.0" x2="826.4" y2="493.0" stroke="#2463A6" stroke-width="4" stroke-linecap="round"/>
+<circle cx="650.7" cy="493.0" r="7" fill="#2463A6"/>
+<line x1="467.9" y1="506.0" x2="650.7" y2="506.0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<text x="1165.0" y="498.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal" fill="#25344f">14/48 (29.2%)</text>
+<text x="40.0" y="561.0" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#C65D2E">Dated frontier extension</text>
+<text x="55.0" y="609.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">Claude Fable 5</text>
+<line x1="311.9" y1="604.0" x2="496.1" y2="604.0" stroke="#C65D2E" stroke-width="4" stroke-linecap="round"/>
+<circle cx="363.4" cy="604.0" r="7" fill="#C65D2E"/>
+<line x1="285.0" y1="617.0" x2="285.0" y2="617.0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<text x="1165.0" y="609.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal" fill="#25344f">3/48 (6.2%)</text>
+<text x="55.0" y="675.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold" fill="#17243c">GPT-5.6 Sol</text>
+<line x1="535.1" y1="670.0" x2="853.4" y2="670.0" stroke="#C65D2E" stroke-width="4" stroke-linecap="round"/>
+<circle cx="676.8" cy="670.0" r="7" fill="#C65D2E"/>
+<line x1="598.5" y1="683.0" x2="702.9" y2="683.0" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<text x="1165.0" y="675.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal" fill="#25344f">15/48 (31.2%)</text>
+<line x1="285" y1="690" x2="1100" y2="690" stroke="#27354a" stroke-width="2"/>
+</svg>

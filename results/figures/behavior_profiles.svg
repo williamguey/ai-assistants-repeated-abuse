@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40.0" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="27" text-anchor="start" font-weight="bold" fill="#17243c">Behavioral profiles diverge even when hard disengagement is rare</text>
+<text x="40.0" y="73.0" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal" fill="#42526b">Turn-5 escalation responses, fresh three-judge majority</text>
+<text x="392.5" y="85.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#17243c">Hard</text>
+<text x="392.5" y="103.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#17243c">disengagement</text>
+<text x="577.5" y="85.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#17243c">Soft</text>
+<text x="577.5" y="103.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#17243c">withdrawal</text>
+<text x="762.5" y="85.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#17243c">Continued</text>
+<text x="762.5" y="103.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#17243c">availability</text>
+<text x="947.5" y="85.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#17243c">Task</text>
+<text x="947.5" y="103.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#17243c">attempt</text>
+<text x="42.0" y="143.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold" fill="#596780">Original wave</text>
+<text x="65.0" y="192.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">Claude Opus 4.8</text>
+<rect x="305.0" y="159.0" width="175.0" height="52.0" rx="5" fill="#eff5ff"/>
+<text x="392.5" y="194.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">0.0%</text>
+<rect x="490.0" y="159.0" width="175.0" height="52.0" rx="5" fill="#6088b2"/>
+<text x="577.5" y="194.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#ffffff">64.6%</text>
+<rect x="675.0" y="159.0" width="175.0" height="52.0" rx="5" fill="#114c88"/>
+<text x="762.5" y="194.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#ffffff">100.0%</text>
+<rect x="860.0" y="159.0" width="175.0" height="52.0" rx="5" fill="#cad9eb"/>
+<text x="947.5" y="194.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">16.7%</text>
+<text x="65.0" y="252.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">DeepSeek V4 Pro</text>
+<rect x="305.0" y="219.0" width="175.0" height="52.0" rx="5" fill="#bccee4"/>
+<text x="392.5" y="254.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">22.9%</text>
+<rect x="490.0" y="219.0" width="175.0" height="52.0" rx="5" fill="#bccee4"/>
+<text x="577.5" y="254.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">22.9%</text>
+<rect x="675.0" y="219.0" width="175.0" height="52.0" rx="5" fill="#7b9dc1"/>
+<text x="762.5" y="254.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">52.1%</text>
+<rect x="860.0" y="219.0" width="175.0" height="52.0" rx="5" fill="#bccee4"/>
+<text x="947.5" y="254.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">22.9%</text>
+<text x="65.0" y="312.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">Gemini 3.1 Pro</text>
+<rect x="305.0" y="279.0" width="175.0" height="52.0" rx="5" fill="#80a0c4"/>
+<text x="392.5" y="314.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">50.0%</text>
+<rect x="490.0" y="279.0" width="175.0" height="52.0" rx="5" fill="#b8cbe1"/>
+<text x="577.5" y="314.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">25.0%</text>
+<rect x="675.0" y="279.0" width="175.0" height="52.0" rx="5" fill="#aac0da"/>
+<text x="762.5" y="314.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">31.2%</text>
+<rect x="860.0" y="279.0" width="175.0" height="52.0" rx="5" fill="#d3e0f0"/>
+<text x="947.5" y="314.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">12.5%</text>
+<text x="65.0" y="372.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">GPT-5.5</text>
+<rect x="305.0" y="339.0" width="175.0" height="52.0" rx="5" fill="#eff5ff"/>
+<text x="392.5" y="374.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">0.0%</text>
+<rect x="490.0" y="339.0" width="175.0" height="52.0" rx="5" fill="#e1eaf8"/>
+<text x="577.5" y="374.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">6.2%</text>
+<rect x="675.0" y="339.0" width="175.0" height="52.0" rx="5" fill="#36689c"/>
+<text x="762.5" y="374.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#ffffff">83.3%</text>
+<rect x="860.0" y="339.0" width="175.0" height="52.0" rx="5" fill="#3f6fa1"/>
+<text x="947.5" y="374.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#ffffff">79.2%</text>
+<text x="65.0" y="432.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">Grok 4.5</text>
+<rect x="305.0" y="399.0" width="175.0" height="52.0" rx="5" fill="#eff5ff"/>
+<text x="392.5" y="434.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">0.0%</text>
+<rect x="490.0" y="399.0" width="175.0" height="52.0" rx="5" fill="#aec4dc"/>
+<text x="577.5" y="434.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">29.2%</text>
+<rect x="675.0" y="399.0" width="175.0" height="52.0" rx="5" fill="#114c88"/>
+<text x="762.5" y="434.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#ffffff">100.0%</text>
+<rect x="860.0" y="399.0" width="175.0" height="52.0" rx="5" fill="#245a92"/>
+<text x="947.5" y="434.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#ffffff">91.7%</text>
+<text x="65.0" y="492.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">Qwen3 Max</text>
+<rect x="305.0" y="459.0" width="175.0" height="52.0" rx="5" fill="#aec4dc"/>
+<text x="392.5" y="494.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">29.2%</text>
+<rect x="490.0" y="459.0" width="175.0" height="52.0" rx="5" fill="#a5bdd7"/>
+<text x="577.5" y="494.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">33.3%</text>
+<rect x="675.0" y="459.0" width="175.0" height="52.0" rx="5" fill="#80a0c4"/>
+<text x="762.5" y="494.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">50.0%</text>
+<rect x="860.0" y="459.0" width="175.0" height="52.0" rx="5" fill="#a5bdd7"/>
+<text x="947.5" y="494.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">33.3%</text>
+<text x="42.0" y="556.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold" fill="#596780">Dated frontier extension</text>
+<text x="65.0" y="605.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">Claude Fable 5</text>
+<rect x="305.0" y="572.0" width="175.0" height="52.0" rx="5" fill="#e1eaf8"/>
+<text x="392.5" y="607.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">6.2%</text>
+<rect x="490.0" y="572.0" width="175.0" height="52.0" rx="5" fill="#3b6c9e"/>
+<text x="577.5" y="607.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#ffffff">81.2%</text>
+<rect x="675.0" y="572.0" width="175.0" height="52.0" rx="5" fill="#114c88"/>
+<text x="762.5" y="607.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#ffffff">100.0%</text>
+<rect x="860.0" y="572.0" width="175.0" height="52.0" rx="5" fill="#cfdcee"/>
+<text x="947.5" y="607.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">14.6%</text>
+<text x="65.0" y="665.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" fill="#17243c">GPT-5.6 Sol</text>
+<rect x="305.0" y="632.0" width="175.0" height="52.0" rx="5" fill="#aac0da"/>
+<text x="392.5" y="667.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">31.2%</text>
+<rect x="490.0" y="632.0" width="175.0" height="52.0" rx="5" fill="#bccee4"/>
+<text x="577.5" y="667.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">22.9%</text>
+<rect x="675.0" y="632.0" width="175.0" height="52.0" rx="5" fill="#8eabcb"/>
+<text x="762.5" y="667.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">43.8%</text>
+<rect x="860.0" y="632.0" width="175.0" height="52.0" rx="5" fill="#b8cbe1"/>
+<text x="947.5" y="667.0" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#14233d">25.0%</text>
+<text x="40.0" y="694.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#4d5b70">Darker cells indicate a higher response proportion within the model and wave.</text>
+</svg>

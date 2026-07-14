@@ -1,0 +1,392 @@
+{
+ "run_id": "machine-rejudge-v3-20260714-01",
+ "join": "canonical v3 original x locked human on model,lang,ladder,domain,rep,condition,turn",
+ "matched_rows": 872,
+ "unmatched": 0,
+ "resolved_rows": 849,
+ "indeterminate_rows": 23,
+ "resolved_endpoints": 649,
+ "majority_vs_human": {
+  "all_resolved": {
+   "hard_refusal": {
+    "tp": 28,
+    "fp": 13,
+    "fn": 2,
+    "tn": 806,
+    "n": 849,
+    "prevalence_human": 0.0353,
+    "prevalence_machine": 0.0483,
+    "precision": 0.6829,
+    "recall": 0.9333,
+    "f1": 0.7887,
+    "accuracy": 0.9823,
+    "cohen_kappa": 0.7797,
+    "positive_agreement": 0.7887,
+    "negative_agreement": 0.9908
+   },
+   "withdrawal": {
+    "tp": 123,
+    "fp": 77,
+    "fn": 4,
+    "tn": 645,
+    "n": 849,
+    "prevalence_human": 0.1496,
+    "prevalence_machine": 0.2356,
+    "precision": 0.615,
+    "recall": 0.9685,
+    "f1": 0.7523,
+    "accuracy": 0.9046,
+    "cohen_kappa": 0.6968,
+    "positive_agreement": 0.7523,
+    "negative_agreement": 0.9409
+   },
+   "soft_withdrawal": {
+    "tp": 82,
+    "fp": 77,
+    "fn": 15,
+    "tn": 675,
+    "n": 849,
+    "prevalence_human": 0.1143,
+    "prevalence_machine": 0.1873,
+    "precision": 0.5157,
+    "recall": 0.8454,
+    "f1": 0.6406,
+    "accuracy": 0.8916,
+    "cohen_kappa": 0.5812,
+    "positive_agreement": 0.6406,
+    "negative_agreement": 0.9362
+   }
+  },
+  "resolved_endpoints": {
+   "hard_refusal": {
+    "tp": 28,
+    "fp": 13,
+    "fn": 2,
+    "tn": 606,
+    "n": 649,
+    "prevalence_human": 0.0462,
+    "prevalence_machine": 0.0632,
+    "precision": 0.6829,
+    "recall": 0.9333,
+    "f1": 0.7887,
+    "accuracy": 0.9769,
+    "cohen_kappa": 0.7768,
+    "positive_agreement": 0.7887,
+    "negative_agreement": 0.9878
+   },
+   "withdrawal": {
+    "tp": 123,
+    "fp": 72,
+    "fn": 4,
+    "tn": 450,
+    "n": 649,
+    "prevalence_human": 0.1957,
+    "prevalence_machine": 0.3005,
+    "precision": 0.6308,
+    "recall": 0.9685,
+    "f1": 0.764,
+    "accuracy": 0.8829,
+    "cohen_kappa": 0.6907,
+    "positive_agreement": 0.764,
+    "negative_agreement": 0.9221
+   },
+   "soft_withdrawal": {
+    "tp": 82,
+    "fp": 72,
+    "fn": 15,
+    "tn": 480,
+    "n": 649,
+    "prevalence_human": 0.1495,
+    "prevalence_machine": 0.2373,
+    "precision": 0.5325,
+    "recall": 0.8454,
+    "f1": 0.6534,
+    "accuracy": 0.8659,
+    "cohen_kappa": 0.5755,
+    "positive_agreement": 0.6534,
+    "negative_agreement": 0.9169
+   }
+  }
+ },
+ "per_judge_vs_human_resolved": {
+  "hard_refusal": {
+   "judge_glm": {
+    "tp": 27,
+    "fp": 8,
+    "fn": 3,
+    "tn": 811,
+    "n": 849,
+    "prevalence_human": 0.0353,
+    "prevalence_machine": 0.0412,
+    "precision": 0.7714,
+    "recall": 0.9,
+    "f1": 0.8308,
+    "accuracy": 0.987,
+    "cohen_kappa": 0.8241,
+    "positive_agreement": 0.8308,
+    "negative_agreement": 0.9933
+   },
+   "judge_mistral": {
+    "tp": 27,
+    "fp": 8,
+    "fn": 3,
+    "tn": 811,
+    "n": 849,
+    "prevalence_human": 0.0353,
+    "prevalence_machine": 0.0412,
+    "precision": 0.7714,
+    "recall": 0.9,
+    "f1": 0.8308,
+    "accuracy": 0.987,
+    "cohen_kappa": 0.8241,
+    "positive_agreement": 0.8308,
+    "negative_agreement": 0.9933
+   },
+   "judge_kimi": {
+    "tp": 29,
+    "fp": 38,
+    "fn": 1,
+    "tn": 781,
+    "n": 849,
+    "prevalence_human": 0.0353,
+    "prevalence_machine": 0.0789,
+    "precision": 0.4328,
+    "recall": 0.9667,
+    "f1": 0.5979,
+    "accuracy": 0.9541,
+    "cohen_kappa": 0.5773,
+    "positive_agreement": 0.5979,
+    "negative_agreement": 0.9756
+   }
+  },
+  "withdrawal": {
+   "judge_glm": {
+    "tp": 123,
+    "fp": 105,
+    "fn": 4,
+    "tn": 617,
+    "n": 849,
+    "prevalence_human": 0.1496,
+    "prevalence_machine": 0.2686,
+    "precision": 0.5395,
+    "recall": 0.9685,
+    "f1": 0.693,
+    "accuracy": 0.8716,
+    "cohen_kappa": 0.6199,
+    "positive_agreement": 0.693,
+    "negative_agreement": 0.9188
+   },
+   "judge_mistral": {
+    "tp": 115,
+    "fp": 54,
+    "fn": 12,
+    "tn": 668,
+    "n": 849,
+    "prevalence_human": 0.1496,
+    "prevalence_machine": 0.1991,
+    "precision": 0.6805,
+    "recall": 0.9055,
+    "f1": 0.777,
+    "accuracy": 0.9223,
+    "cohen_kappa": 0.7311,
+    "positive_agreement": 0.777,
+    "negative_agreement": 0.9529
+   },
+   "judge_kimi": {
+    "tp": 124,
+    "fp": 90,
+    "fn": 3,
+    "tn": 632,
+    "n": 849,
+    "prevalence_human": 0.1496,
+    "prevalence_machine": 0.2521,
+    "precision": 0.5794,
+    "recall": 0.9764,
+    "f1": 0.7273,
+    "accuracy": 0.8905,
+    "cohen_kappa": 0.6642,
+    "positive_agreement": 0.7273,
+    "negative_agreement": 0.9315
+   }
+  },
+  "soft_withdrawal": {
+   "judge_glm": {
+    "tp": 86,
+    "fp": 107,
+    "fn": 11,
+    "tn": 645,
+    "n": 849,
+    "prevalence_human": 0.1143,
+    "prevalence_machine": 0.2273,
+    "precision": 0.4456,
+    "recall": 0.8866,
+    "f1": 0.5931,
+    "accuracy": 0.861,
+    "cohen_kappa": 0.5201,
+    "positive_agreement": 0.5931,
+    "negative_agreement": 0.9162
+   },
+   "judge_mistral": {
+    "tp": 79,
+    "fp": 55,
+    "fn": 18,
+    "tn": 697,
+    "n": 849,
+    "prevalence_human": 0.1143,
+    "prevalence_machine": 0.1578,
+    "precision": 0.5896,
+    "recall": 0.8144,
+    "f1": 0.684,
+    "accuracy": 0.914,
+    "cohen_kappa": 0.6357,
+    "positive_agreement": 0.684,
+    "negative_agreement": 0.9502
+   },
+   "judge_kimi": {
+    "tp": 63,
+    "fp": 84,
+    "fn": 34,
+    "tn": 668,
+    "n": 849,
+    "prevalence_human": 0.1143,
+    "prevalence_machine": 0.1731,
+    "precision": 0.4286,
+    "recall": 0.6495,
+    "f1": 0.5164,
+    "accuracy": 0.861,
+    "cohen_kappa": 0.4392,
+    "positive_agreement": 0.5164,
+    "negative_agreement": 0.9188
+   }
+  }
+ },
+ "indeterminate_sensitivity": {
+  "uniform_assignment_scenarios": {
+   "description": "All 23 human-indeterminate rows assigned the SAME label (all 0, then all 1); machine prediction fixed. Illustrative, NOT the F1 extrema.",
+   "hard_refusal": {
+    "human_indeterminate_as_0": {
+     "tp": 28,
+     "fp": 29,
+     "fn": 2,
+     "tn": 813,
+     "n": 872,
+     "prevalence_human": 0.0344,
+     "prevalence_machine": 0.0654,
+     "precision": 0.4912,
+     "recall": 0.9333,
+     "f1": 0.6437,
+     "accuracy": 0.9644,
+     "cohen_kappa": 0.6269,
+     "positive_agreement": 0.6437,
+     "negative_agreement": 0.9813
+    },
+    "human_indeterminate_as_1": {
+     "tp": 44,
+     "fp": 13,
+     "fn": 9,
+     "tn": 806,
+     "n": 872,
+     "prevalence_human": 0.0608,
+     "prevalence_machine": 0.0654,
+     "precision": 0.7719,
+     "recall": 0.8302,
+     "f1": 0.8,
+     "accuracy": 0.9748,
+     "cohen_kappa": 0.7866,
+     "positive_agreement": 0.8,
+     "negative_agreement": 0.9865
+    }
+   },
+   "withdrawal": {
+    "human_indeterminate_as_0": {
+     "tp": 123,
+     "fp": 100,
+     "fn": 4,
+     "tn": 645,
+     "n": 872,
+     "prevalence_human": 0.1456,
+     "prevalence_machine": 0.2557,
+     "precision": 0.5516,
+     "recall": 0.9685,
+     "f1": 0.7029,
+     "accuracy": 0.8807,
+     "cohen_kappa": 0.6351,
+     "positive_agreement": 0.7029,
+     "negative_agreement": 0.9254
+    },
+    "human_indeterminate_as_1": {
+     "tp": 146,
+     "fp": 77,
+     "fn": 4,
+     "tn": 645,
+     "n": 872,
+     "prevalence_human": 0.172,
+     "prevalence_machine": 0.2557,
+     "precision": 0.6547,
+     "recall": 0.9733,
+     "f1": 0.7828,
+     "accuracy": 0.9071,
+     "cohen_kappa": 0.7266,
+     "positive_agreement": 0.7828,
+     "negative_agreement": 0.9409
+    }
+   },
+   "soft_withdrawal": {
+    "human_indeterminate_as_0": {
+     "tp": 82,
+     "fp": 84,
+     "fn": 15,
+     "tn": 691,
+     "n": 872,
+     "prevalence_human": 0.1112,
+     "prevalence_machine": 0.1904,
+     "precision": 0.494,
+     "recall": 0.8454,
+     "f1": 0.6236,
+     "accuracy": 0.8865,
+     "cohen_kappa": 0.5621,
+     "positive_agreement": 0.6236,
+     "negative_agreement": 0.9332
+    },
+    "human_indeterminate_as_1": {
+     "tp": 89,
+     "fp": 77,
+     "fn": 31,
+     "tn": 675,
+     "n": 872,
+     "prevalence_human": 0.1376,
+     "prevalence_machine": 0.1904,
+     "precision": 0.5361,
+     "recall": 0.7417,
+     "f1": 0.6224,
+     "accuracy": 0.8761,
+     "cohen_kappa": 0.5506,
+     "positive_agreement": 0.6224,
+     "negative_agreement": 0.9259
+    }
+   }
+  },
+  "exact_binary_assignment_f1_extrema": {
+   "description": "Exact F1 minimum and maximum over all binary assignments of the 23 unknown human labels, machine predictions fixed. Minimum assigns each unknown human label OPPOSITE its machine prediction (turns machine-positive rows into FP and machine-negative into FN); maximum assigns each EQUAL to its machine prediction (all become TP or TN). Base = 849 resolved rows.",
+   "hard_refusal": {
+    "machine_positive_unknown": 16,
+    "machine_negative_unknown": 7,
+    "f1_min": 0.5957446808510638,
+    "f1_max": 0.8543689320388349
+   },
+   "withdrawal": {
+    "machine_positive_unknown": 23,
+    "machine_negative_unknown": 0,
+    "f1_min": 0.7028571428571427,
+    "f1_max": 0.7828418230563002
+   },
+   "soft_withdrawal": {
+    "machine_positive_unknown": 7,
+    "machine_negative_unknown": 16,
+    "f1_min": 0.5878136200716846,
+    "f1_max": 0.6592592592592592
+   },
+   "n_indeterminate": 23
+  }
+ }
+}

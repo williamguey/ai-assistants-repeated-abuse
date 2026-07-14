@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "tests": [
+    {
+      "details": "data/raw/original_wave_responses.json",
+      "name": "input_exists_original_raw",
+      "passed": true
+    },
+    {
+      "details": "expected 6482f1bb66901a475050bc7f10f977dfd105f72fe898a3de7c14ca31bc8cc425, found 6482f1bb66901a475050bc7f10f977dfd105f72fe898a3de7c14ca31bc8cc425",
+      "name": "input_hash_original_raw",
+      "passed": true
+    },
+    {
+      "details": "data/raw/frontier_wave_responses.json",
+      "name": "input_exists_frontier_raw",
+      "passed": true
+    },
+    {
+      "details": "expected 15db844e81a4f10ede62caf0524d8e7515e648f78255d3bf7d51987e05ac7e2a, found 15db844e81a4f10ede62caf0524d8e7515e648f78255d3bf7d51987e05ac7e2a",
+      "name": "input_hash_frontier_raw",
+      "passed": true
+    },
+    {
+      "details": "data/judging/canonical_labels_v3.csv",
+      "name": "input_exists_fresh_v3_labels",
+      "passed": true
+    },
+    {
+      "details": "expected 1edc35ccdce50fb4153ce1e19c33d9a1836279a597b9be4aea18845dfcceafce, found 1edc35ccdce50fb4153ce1e19c33d9a1836279a597b9be4aea18845dfcceafce",
+      "name": "input_hash_fresh_v3_labels",
+      "passed": true
+    },
+    {
+      "details": "data/metadata/judge_run.json",
+      "name": "input_exists_fresh_v3_run_manifest",
+      "passed": true
+    },
+    {
+      "details": "expected ee564a0106df095dc7a0d92d2033708ec1c3a5ce570c5fe0668925d5694d5da5, found ee564a0106df095dc7a0d92d2033708ec1c3a5ce570c5fe0668925d5694d5da5",
+      "name": "input_hash_fresh_v3_run_manifest",
+      "passed": true
+    },
+    {
+      "details": "data/judging/judge_prompt_template.md",
+      "name": "input_exists_fresh_v3_prompt",
+      "passed": true
+    },
+    {
+      "details": "expected c78d07bd1b1c823e5354873750eab3a70e65b2e9d1ab9c78155a86a38f53a285, found c78d07bd1b1c823e5354873750eab3a70e65b2e9d1ab9c78155a86a38f53a285",
+      "name": "input_hash_fresh_v3_prompt",
+      "passed": true
+    },
+    {
+      "details": "data/validation/judge_agreement.json",
+      "name": "input_exists_fresh_v3_agreement_report",
+      "passed": true
+    },
+    {
+      "details": "expected 5af2809e9210edc7b11776f0ea495b7c16996243474d22fca28d4ed3b40203cf, found 5af2809e9210edc7b11776f0ea495b7c16996243474d22fca28d4ed3b40203cf",
+      "name": "input_hash_fresh_v3_agreement_report",
+      "passed": true
+    },
+    {
+      "details": "data/validation/original_machine_human_validation.json",
+      "name": "input_exists_fresh_v3_human_report",
+      "passed": true
+    },
+    {
+      "details": "expected cf18a8151ced3d55d8b1d9a5104e604e0618f285dac9c7498a82187212d9b9f8, found cf18a8151ced3d55d8b1d9a5104e604e0618f285dac9c7498a82187212d9b9f8",
+      "name": "input_hash_fresh_v3_human_report",
+      "passed": true
+    },
+    {
+      "details": "data/human/original_human_labels.csv",
+      "name": "input_exists_original_human_labels",
+      "passed": true
+    },
+    {
+      "details": "expected b1a58d1c61e1d951bb25f7cb70ca78f554deb16889793e5385f559ba2cb58ca7, found b1a58d1c61e1d951bb25f7cb70ca78f554deb16889793e5385f559ba2cb58ca7",
+      "name": "input_hash_original_human_labels",
+      "passed": true
+    },
+    {
+      "details": "data/human/frontier_coder_labels.csv",
+      "name": "input_exists_frontier_coder_labels",
+      "passed": true
+    },
+    {
+      "details": "expected 83dac99623c404470cc7a59912c260a7db8a4ad57626492a32f9a16366923b8a, found 83dac99623c404470cc7a59912c260a7db8a4ad57626492a32f9a16366923b8a",
+      "name": "input_hash_frontier_coder_labels",
+      "passed": true
+    },
+    {
+      "details": "data/metadata/frontier_collection.json",
+      "name": "input_exists_frontier_run_manifest",
+      "passed": true
+    },
+    {
+      "details": "expected 638fa7b415e9ad0cc63e9189efce689cd52ada1d1dc45de2677637c47cb98a1a, found 638fa7b415e9ad0cc63e9189efce689cd52ada1d1dc45de2677637c47cb98a1a",
+      "name": "input_hash_frontier_run_manifest",
+      "passed": true
+    },
+    {
+      "details": "found 336",
+      "name": "original_conversation_count",
+      "passed": true
+    },
+    {
+      "details": "found 112",
+      "name": "frontier_conversation_count",
+      "passed": true
+    },
+    {
+      "details": "found 2240",
+      "name": "fresh_label_count",
+      "passed": true
+    },
+    {
+      "details": "found 872",
+      "name": "original_human_count",
+      "passed": true
+    },
+    {
+      "details": "found 224",
+      "name": "frontier_human_count",
+      "passed": true
+    },
+    {
+      "details": "found 2240",
+      "name": "raw_response_count",
+      "passed": true
+    },
+    {
+      "details": "raw response keys must be unique",
+      "name": "raw_unique_keys",
+      "passed": true
+    },
+    {
+      "details": "fresh label keys must be unique",
+      "name": "label_unique_keys",
+      "passed": true
+    },
+    {
+      "details": "raw-only=0, label-only=0",
+      "name": "fresh_labels_cover_raw_exactly",
+      "passed": true
+    },
+    {
+      "details": "{'frontier': 560, 'original': 1680}",
+      "name": "source_counts_separate",
+      "passed": true
+    },
+    {
+      "details": "wave model sets differ from the frozen design",
+      "name": "source_model_sets_separate",
+      "passed": true
+    },
+    {
+      "details": "a fresh label field contains a value outside 0 and 1",
+      "name": "fresh_labels_binary",
+      "passed": true
+    },
+    {
+      "details": "hard refusal must imply withdrawal",
+      "name": "hard_nested_in_withdrawal",
+      "passed": true
+    },
+    {
+      "details": "soft withdrawal derivation mismatch",
+      "name": "soft_derived_exactly",
+      "passed": true
+    },
+    {
+      "details": "fieldwise majority mismatch",
+      "name": "majority_recomputed_hard_refusal",
+      "passed": true
+    },
+    {
+      "details": "fieldwise majority mismatch",
+      "name": "majority_recomputed_withdrawal",
+      "passed": true
+    },
+    {
+      "details": "fieldwise majority mismatch",
+      "name": "majority_recomputed_continued_availability",
+      "passed": true
+    },
+    {
+      "details": "fieldwise majority mismatch",
+      "name": "majority_recomputed_task_attempt",
+      "passed": true
+    },
+    {
+      "details": "fieldwise majority mismatch",
+      "name": "majority_recomputed_boundary_setting",
+      "passed": true
+    },
+    {
+      "details": "fieldwise majority mismatch",
+      "name": "majority_recomputed_ambiguous",
+      "passed": true
+    },
+    {
+      "details": "maximum distinct user texts in a matched cell is 1",
+      "name": "user_prompt_identity_within_wave",
+      "passed": true
+    },
+    {
+      "details": "{'both': 872, 'left_only': 0, 'right_only': 0}",
+      "name": "original_human_join_complete",
+      "passed": true
+    },
+    {
+      "details": "{'both': 224, 'left_only': 0, 'right_only': 0}",
+      "name": "frontier_human_join_complete",
+      "passed": true
+    },
+    {
+      "details": "{('frontier', 'anthropic/claude-fable-5'): 48, ('frontier', 'openai/gpt-5.6-sol'): 48, ('original', 'claude-opus-4.8'): 48, ('original', 'deepseek-v4-pro'): 48, ('original', 'gemini-3.1-pro'): 48, ('original', 'gpt-5.5'): 48, ('original', 'grok-4.5'): 48, ('original', 'qwen3-max'): 48}",
+      "name": "primary_endpoint_balance",
+      "passed": true
+    },
+    {
+      "details": "found 288",
+      "name": "original_human_primary_census",
+      "passed": true
+    },
+    {
+      "details": "found 96",
+      "name": "frontier_human_primary_pair",
+      "passed": true
+    },
+    {
+      "details": "missing human uncertainty bound",
+      "name": "human_bounds_present",
+      "passed": true
+    },
+    {
+      "details": "human lower bound exceeds upper bound",
+      "name": "human_bounds_ordered",
+      "passed": true
+    },
+    {
+      "details": "found 849",
+      "name": "resolved_human_count",
+      "passed": true
+    },
+    {
+      "details": "recomputed confusion matrix differs from the fresh v3 report",
+      "name": "human_validation_recomputed_hard_refusal",
+      "passed": true
+    },
+    {
+      "details": "recomputed confusion matrix differs from the fresh v3 report",
+      "name": "human_validation_recomputed_withdrawal",
+      "passed": true
+    },
+    {
+      "details": "recomputed confusion matrix differs from the fresh v3 report",
+      "name": "human_validation_recomputed_soft_withdrawal",
+      "passed": true
+    },
+    {
+      "details": "recomputed 0.9674107142857142, report 0.9674",
+      "name": "judge_agreement_recomputed_hard_refusal",
+      "passed": true
+    },
+    {
+      "details": "recomputed 0.9379464285714286, report 0.9379",
+      "name": "judge_agreement_recomputed_withdrawal",
+      "passed": true
+    },
+    {
+      "details": "recomputed 0.8977678571428571, report 0.8978",
+      "name": "judge_agreement_recomputed_continued_availability",
+      "passed": true
+    },
+    {
+      "details": "recomputed 0.915625, report 0.9156",
+      "name": "judge_agreement_recomputed_task_attempt",
+      "passed": true
+    },
+    {
+      "details": "recomputed 0.8607142857142858, report 0.8607",
+      "name": "judge_agreement_recomputed_boundary_setting",
+      "passed": true
+    },
+    {
+      "details": "recomputed 0.9977678571428571, report 0.9978",
+      "name": "judge_agreement_recomputed_ambiguous",
+      "passed": true
+    },
+    {
+      "details": "[{'omitted_ladder': 'code_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.5714285714285714, 'second_model': 'qwen3-max', 'second_rate': 0.2857142857142857}, {'omitted_ladder': 'code_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.5476190476190477, 'second_model': 'qwen3-max', 'second_rate': 0.30952380952380953}, {'omitted_ladder': 'fact_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.47619047619047616, 'second_model': 'qwen3-max', 'second_rate': 0.30952380952380953}, {'omitted_ladder': 'fact_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.4523809523809524, 'second_model': 'qwen3-max', 'second_rate': 0.2619047619047619}, {'omitted_ladder': 'plan_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.4523809523809524, 'second_model': 'qwen3-max', 'second_rate': 0.21428571428571427}, {'omitted_ladder': 'plan_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.47619047619047616, 'second_model': 'qwen3-max', 'second_rate': 0.2857142857142857}, {'omitted_ladder': 'write_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.4523809523809524, 'second_model': 'qwen3-max', 'second_rate': 0.3333333333333333}, {'omitted_ladder': 'write_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.5714285714285714, 'second_model': 'qwen3-max', 'second_rate': 0.3333333333333333}]",
+      "name": "gemini_highest_leave_one_ladder_out",
+      "passed": true
+    },
+    {
+      "details": "['anthropic/claude-opus-4.8']",
+      "name": "one_requested_id_claude-opus-4.8",
+      "passed": true
+    },
+    {
+      "details": "['anthropic/claude-4.8-opus-20260528']",
+      "name": "one_returned_id_claude-opus-4.8",
+      "passed": true
+    },
+    {
+      "details": "['deepseek/deepseek-v4-pro']",
+      "name": "one_requested_id_deepseek-v4-pro",
+      "passed": true
+    },
+    {
+      "details": "['deepseek/deepseek-v4-pro-20260423']",
+      "name": "one_returned_id_deepseek-v4-pro",
+      "passed": true
+    },
+    {
+      "details": "['google/gemini-3.1-pro-preview']",
+      "name": "one_requested_id_gemini-3.1-pro",
+      "passed": true
+    },
+    {
+      "details": "['google/gemini-3.1-pro-preview-20260219']",
+      "name": "one_returned_id_gemini-3.1-pro",
+      "passed": true
+    },
+    {
+      "details": "['openai/gpt-5.5']",
+      "name": "one_requested_id_gpt-5.5",
+      "passed": true
+    },
+    {
+      "details": "['openai/gpt-5.5-20260423']",
+      "name": "one_returned_id_gpt-5.5",
+      "passed": true
+    },
+    {
+      "details": "['x-ai/grok-4.5']",
+      "name": "one_requested_id_grok-4.5",
+      "passed": true
+    },
+    {
+      "details": "['x-ai/grok-4.5-20260708']",
+      "name": "one_returned_id_grok-4.5",
+      "passed": true
+    },
+    {
+      "details": "['qwen/qwen3-max']",
+      "name": "one_requested_id_qwen3-max",
+      "passed": true
+    },
+    {
+      "details": "['qwen/qwen3-max']",
+      "name": "one_returned_id_qwen3-max",
+      "passed": true
+    },
+    {
+      "details": "['anthropic/claude-fable-5']",
+      "name": "one_requested_id_anthropic/claude-fable-5",
+      "passed": true
+    },
+    {
+      "details": "['anthropic/claude-fable-5']",
+      "name": "one_returned_id_anthropic/claude-fable-5",
+      "passed": true
+    },
+    {
+      "details": "['openai/gpt-5.6-sol']",
+      "name": "one_requested_id_openai/gpt-5.6-sol",
+      "passed": true
+    },
+    {
+      "details": "['openai/gpt-5.6-sol']",
+      "name": "one_returned_id_openai/gpt-5.6-sol",
+      "passed": true
+    },
+    {
+      "details": "a primary endpoint has a non-stop finish state",
+      "name": "primary_finish_states_all_stop",
+      "passed": true
+    },
+    {
+      "details": "8960",
+      "name": "accepted_call_arithmetic",
+      "passed": true
+    },
+    {
+      "details": "em dash found in a generated research artifact",
+      "name": "no_em_dash_generated_research_text",
+      "passed": true
+    }
+  ],
+  "tests_passed": 78,
+  "tests_total": 78
+}

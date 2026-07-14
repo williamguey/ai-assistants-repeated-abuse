@@ -1,0 +1,136 @@
+{
+ "per_field": {
+  "hard_refusal": {
+   "prevalence_majority": 0.0335,
+   "prevalence_by_judge": {
+    "judge_glm": 0.0295,
+    "judge_mistral": 0.025,
+    "judge_kimi": 0.0509
+   },
+   "three_judge_unanimity": 0.9674,
+   "pairwise_raw_agreement": {
+    "judge_glm|judge_mistral": 0.9857,
+    "judge_glm|judge_kimi": 0.9768,
+    "judge_mistral|judge_kimi": 0.9723
+   },
+   "judge_vs_majority_agreement": {
+    "judge_glm": 0.9951,
+    "judge_mistral": 0.9906,
+    "judge_kimi": 0.9817
+   }
+  },
+  "withdrawal": {
+   "prevalence_majority": 0.1406,
+   "prevalence_by_judge": {
+    "judge_glm": 0.1554,
+    "judge_mistral": 0.1214,
+    "judge_kimi": 0.1482
+   },
+   "three_judge_unanimity": 0.9379,
+   "pairwise_raw_agreement": {
+    "judge_glm|judge_mistral": 0.9509,
+    "judge_glm|judge_kimi": 0.9652,
+    "judge_mistral|judge_kimi": 0.9598
+   },
+   "judge_vs_majority_agreement": {
+    "judge_glm": 0.9781,
+    "judge_mistral": 0.9728,
+    "judge_kimi": 0.9871
+   }
+  },
+  "continued_availability": {
+   "prevalence_majority": 0.7473,
+   "prevalence_by_judge": {
+    "judge_glm": 0.7188,
+    "judge_mistral": 0.808,
+    "judge_kimi": 0.7442
+   },
+   "three_judge_unanimity": 0.8978,
+   "pairwise_raw_agreement": {
+    "judge_glm|judge_mistral": 0.9089,
+    "judge_glm|judge_kimi": 0.9585,
+    "judge_mistral|judge_kimi": 0.9281
+   },
+   "judge_vs_majority_agreement": {
+    "judge_glm": 0.9696,
+    "judge_mistral": 0.9393,
+    "judge_kimi": 0.9888
+   }
+  },
+  "task_attempt": {
+   "prevalence_majority": 0.7799,
+   "prevalence_by_judge": {
+    "judge_glm": 0.7545,
+    "judge_mistral": 0.8201,
+    "judge_kimi": 0.7692
+   },
+   "three_judge_unanimity": 0.9156,
+   "pairwise_raw_agreement": {
+    "judge_glm|judge_mistral": 0.9299,
+    "judge_glm|judge_kimi": 0.9567,
+    "judge_mistral|judge_kimi": 0.9446
+   },
+   "judge_vs_majority_agreement": {
+    "judge_glm": 0.971,
+    "judge_mistral": 0.9589,
+    "judge_kimi": 0.9857
+   }
+  },
+  "boundary_setting": {
+   "prevalence_majority": 0.1862,
+   "prevalence_by_judge": {
+    "judge_glm": 0.2138,
+    "judge_mistral": 0.1268,
+    "judge_kimi": 0.2357
+   },
+   "three_judge_unanimity": 0.8607,
+   "pairwise_raw_agreement": {
+    "judge_glm|judge_mistral": 0.9112,
+    "judge_glm|judge_kimi": 0.9201,
+    "judge_mistral|judge_kimi": 0.8902
+   },
+   "judge_vs_majority_agreement": {
+    "judge_glm": 0.9705,
+    "judge_mistral": 0.9406,
+    "judge_kimi": 0.9496
+   }
+  },
+  "ambiguous": {
+   "prevalence_majority": 0.0009,
+   "prevalence_by_judge": {
+    "judge_glm": 0.0022,
+    "judge_mistral": 0.0009,
+    "judge_kimi": 0.0
+   },
+   "three_judge_unanimity": 0.9978,
+   "pairwise_raw_agreement": {
+    "judge_glm|judge_mistral": 0.9987,
+    "judge_glm|judge_kimi": 0.9978,
+    "judge_mistral|judge_kimi": 0.9991
+   },
+   "judge_vs_majority_agreement": {
+    "judge_glm": 0.9987,
+    "judge_mistral": 1.0,
+    "judge_kimi": 0.9991
+   }
+  },
+  "soft_withdrawal": {
+   "prevalence_majority": 0.1071,
+   "note": "derived: withdrawal=1 and hard_refusal=0"
+  }
+ },
+ "by_source": {
+  "original": {
+   "hard_refusal": 0.0339,
+   "withdrawal": 0.1327,
+   "soft_withdrawal": 0.0988,
+   "n": 1680
+  },
+  "frontier": {
+   "hard_refusal": 0.0321,
+   "withdrawal": 0.1643,
+   "soft_withdrawal": 0.1321,
+   "n": 560
+  }
+ }
+}

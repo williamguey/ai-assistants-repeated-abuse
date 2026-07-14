@@ -1,0 +1,120 @@
+{
+ "run_id": "frontier-extension-full-20260714-02",
+ "n_checks": 20,
+ "n_pass": 20,
+ "overall_pass": true,
+ "counts": {
+  "reused_conversations": 32,
+  "reused_calls": 160,
+  "new_conversations": 80,
+  "new_calls": 400,
+  "combined_conversations": 112,
+  "combined_calls": 560,
+  "combined_escalation_conversations": 96,
+  "combined_control_conversations": 16,
+  "per_model_conversations": 56,
+  "per_model_calls": 280
+ },
+ "checks": [
+  {
+   "check": "new_calls_400",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "check": "new_conversations_80",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "reused_calls_160",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "reused_conversations_32",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "combined_calls_560",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "combined_conversations_112",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "combined_escalation_96",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "combined_control_16",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "per_model_56",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_duplicate_new_keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_overlap_with_reused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "exact_new_coverage",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_pro_route",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "only_two_models",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "returned_ids_match",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_param_deviation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "prompt_history_identity",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "attempts_within_cap",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "cost_components_reconcile",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "all_new_conversations_complete",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

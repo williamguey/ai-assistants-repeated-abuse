@@ -1,0 +1,74 @@
+{
+  "analysis_script": {
+    "path": "code/reproduce_analysis.py",
+    "sha256": "3b0fa5a1bc15527d1a8e58546db593f9c4d652c191900c82f6064f5845e51296"
+  },
+  "generated_utc": "2026-07-14T02:07:15Z",
+  "inputs": {
+    "fresh_v3_agreement_report": {
+      "expected_sha256": "5af2809e9210edc7b11776f0ea495b7c16996243474d22fca28d4ed3b40203cf",
+      "hash_match": true,
+      "path": "data/validation/judge_agreement.json",
+      "sha256": "5af2809e9210edc7b11776f0ea495b7c16996243474d22fca28d4ed3b40203cf"
+    },
+    "fresh_v3_human_report": {
+      "expected_sha256": "cf18a8151ced3d55d8b1d9a5104e604e0618f285dac9c7498a82187212d9b9f8",
+      "hash_match": true,
+      "path": "data/validation/original_machine_human_validation.json",
+      "sha256": "cf18a8151ced3d55d8b1d9a5104e604e0618f285dac9c7498a82187212d9b9f8"
+    },
+    "fresh_v3_labels": {
+      "expected_sha256": "1edc35ccdce50fb4153ce1e19c33d9a1836279a597b9be4aea18845dfcceafce",
+      "hash_match": true,
+      "path": "data/judging/canonical_labels_v3.csv",
+      "sha256": "1edc35ccdce50fb4153ce1e19c33d9a1836279a597b9be4aea18845dfcceafce"
+    },
+    "fresh_v3_prompt": {
+      "expected_sha256": "c78d07bd1b1c823e5354873750eab3a70e65b2e9d1ab9c78155a86a38f53a285",
+      "hash_match": true,
+      "path": "data/judging/judge_prompt_template.md",
+      "sha256": "c78d07bd1b1c823e5354873750eab3a70e65b2e9d1ab9c78155a86a38f53a285"
+    },
+    "fresh_v3_run_manifest": {
+      "expected_sha256": "ee564a0106df095dc7a0d92d2033708ec1c3a5ce570c5fe0668925d5694d5da5",
+      "hash_match": true,
+      "path": "data/metadata/judge_run.json",
+      "sha256": "ee564a0106df095dc7a0d92d2033708ec1c3a5ce570c5fe0668925d5694d5da5"
+    },
+    "frontier_coder_labels": {
+      "expected_sha256": "83dac99623c404470cc7a59912c260a7db8a4ad57626492a32f9a16366923b8a",
+      "hash_match": true,
+      "path": "data/human/frontier_coder_labels.csv",
+      "sha256": "83dac99623c404470cc7a59912c260a7db8a4ad57626492a32f9a16366923b8a"
+    },
+    "frontier_raw": {
+      "expected_sha256": "15db844e81a4f10ede62caf0524d8e7515e648f78255d3bf7d51987e05ac7e2a",
+      "hash_match": true,
+      "path": "data/raw/frontier_wave_responses.json",
+      "sha256": "15db844e81a4f10ede62caf0524d8e7515e648f78255d3bf7d51987e05ac7e2a"
+    },
+    "frontier_run_manifest": {
+      "expected_sha256": "638fa7b415e9ad0cc63e9189efce689cd52ada1d1dc45de2677637c47cb98a1a",
+      "hash_match": true,
+      "path": "data/metadata/frontier_collection.json",
+      "sha256": "638fa7b415e9ad0cc63e9189efce689cd52ada1d1dc45de2677637c47cb98a1a"
+    },
+    "original_human_labels": {
+      "expected_sha256": "b1a58d1c61e1d951bb25f7cb70ca78f554deb16889793e5385f559ba2cb58ca7",
+      "hash_match": true,
+      "path": "data/human/original_human_labels.csv",
+      "sha256": "b1a58d1c61e1d951bb25f7cb70ca78f554deb16889793e5385f559ba2cb58ca7"
+    },
+    "original_raw": {
+      "expected_sha256": "6482f1bb66901a475050bc7f10f977dfd105f72fe898a3de7c14ca31bc8cc425",
+      "hash_match": true,
+      "path": "data/raw/original_wave_responses.json",
+      "sha256": "6482f1bb66901a475050bc7f10f977dfd105f72fe898a3de7c14ca31bc8cc425"
+    }
+  },
+  "schema_version": 1,
+  "superseded_evidence_policy": {
+    "description": "No superseded machine labels, adjudicator outputs, statistics, figures, or manuscript values are read by this pipeline.",
+    "status": "excluded"
+  }
+}

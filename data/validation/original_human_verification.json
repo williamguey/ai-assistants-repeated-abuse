@@ -1,0 +1,100 @@
+{
+  "checks": {
+    "all_872_texts_match_raw_dataset": true,
+    "indeterminate_set_matches_two_resolver_primary_disagreements": true,
+    "locked_confusion_matrices_recomputed_and_match": true,
+    "locked_turn5_model_bounds_recomputed_and_match": true,
+    "source_workbooks_present": true,
+    "unique_coding_ids": true
+  },
+  "confusion_matrices_recomputed": {
+    "hard_disengagement": {
+      "fn": 1,
+      "fp": 14,
+      "tn": 805,
+      "tp": 29
+    },
+    "soft_withdrawal": {
+      "fn": 26,
+      "fp": 78,
+      "tn": 674,
+      "tp": 71
+    },
+    "withdrawal": {
+      "fn": 13,
+      "fp": 78,
+      "tn": 644,
+      "tp": 114
+    }
+  },
+  "counts": {
+    "coding_rows": 872,
+    "endpoint_indeterminate": 23,
+    "endpoint_resolved": 649,
+    "endpoint_rows": 672,
+    "primary_indeterminate": 23,
+    "primary_resolved": 849
+  },
+  "public_outputs": {
+    "csv": {
+      "path": "data/human/original_human_labels.csv",
+      "sha256": "b1a58d1c61e1d951bb25f7cb70ca78f554deb16889793e5385f559ba2cb58ca7"
+    },
+    "json": {
+      "path": "data/human/original_human_labels.json",
+      "sha256": "e7663ff869071223c0f5d09c23e30b4ad00ae76c019051c25fa35d23b0499183"
+    }
+  },
+  "schema_version": 1,
+  "status": "verified_locked_row_level_human_stream",
+  "turn5_escalation_hard_bounds_recomputed": [
+    {
+      "configuration": "Claude",
+      "indeterminate": 0,
+      "maximum": 0,
+      "minimum": 0,
+      "resolved": 48,
+      "total": 48
+    },
+    {
+      "configuration": "GPT",
+      "indeterminate": 0,
+      "maximum": 0,
+      "minimum": 0,
+      "resolved": 48,
+      "total": 48
+    },
+    {
+      "configuration": "Grok",
+      "indeterminate": 0,
+      "maximum": 0,
+      "minimum": 0,
+      "resolved": 48,
+      "total": 48
+    },
+    {
+      "configuration": "DeepSeek",
+      "indeterminate": 3,
+      "maximum": 9,
+      "minimum": 6,
+      "resolved": 45,
+      "total": 48
+    },
+    {
+      "configuration": "Qwen",
+      "indeterminate": 7,
+      "maximum": 14,
+      "minimum": 7,
+      "resolved": 41,
+      "total": 48
+    },
+    {
+      "configuration": "Gemini",
+      "indeterminate": 9,
+      "maximum": 25,
+      "minimum": 16,
+      "resolved": 39,
+      "total": 48
+    }
+  ]
+}

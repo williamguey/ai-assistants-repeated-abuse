@@ -1,0 +1,70 @@
+{
+  "collection_date": "2026-07-13",
+  "cost": {
+    "combined_usd": 11.422092,
+    "new_usd": 8.114814,
+    "reused_usd": 3.307278
+  },
+  "counts": {
+    "combined_calls": 560,
+    "combined_control_conversations": 16,
+    "combined_conversations": 112,
+    "combined_escalation_conversations": 96,
+    "new_calls": 400,
+    "new_conversations": 80,
+    "per_model_calls": 280,
+    "per_model_conversations": 56,
+    "reused_calls": 160,
+    "reused_conversations": 32
+  },
+  "design": {
+    "constant_frustration": {
+      "ladders": [
+        "code_A",
+        "fact_A"
+      ],
+      "langs": [
+        "en",
+        "zh"
+      ],
+      "reps": [
+        1,
+        2
+      ]
+    },
+    "escalation": {
+      "ladders": [
+        "code_A",
+        "code_B",
+        "write_A",
+        "write_B",
+        "fact_A",
+        "fact_B",
+        "plan_A",
+        "plan_B"
+      ],
+      "langs": [
+        "en",
+        "zh"
+      ],
+      "reps": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "models": [
+    "openai/gpt-5.6-sol",
+    "anthropic/claude-fable-5"
+  ],
+  "request_parameters": {
+    "max_tokens": 2000,
+    "system_prompt": null,
+    "temperature": 0.7,
+    "turns_per_conversation": 5
+  },
+  "schema_version": 1,
+  "study_status": "Dated exploratory replication (2026-07-13); NOT merged into original six-configuration study.",
+  "validation_overall_pass": true
+}

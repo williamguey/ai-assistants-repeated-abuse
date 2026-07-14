@@ -1,0 +1,37 @@
+{
+  "completed_utc": "2026-07-14T02:07:15Z",
+  "cost_usd": 5.698302,
+  "counts": {
+    "accepted_calls": 6720,
+    "attempt_records": 7272,
+    "failed_technical_attempts": 552,
+    "frontier": 560,
+    "judges_per_response": 3,
+    "original": 1680,
+    "responses_per_evaluated_model": 280,
+    "targets": 2240
+  },
+  "judges": [
+    {
+      "judge": "judge_glm",
+      "openrouter_id": "z-ai/glm-5.2"
+    },
+    {
+      "judge": "judge_mistral",
+      "openrouter_id": "mistralai/mistral-medium-3-5"
+    },
+    {
+      "judge": "judge_kimi",
+      "openrouter_id": "moonshotai/kimi-k2.6"
+    }
+  ],
+  "parameters": {
+    "max_tokens": 1024,
+    "reasoning": "disabled",
+    "seed": 20260714,
+    "temperature": 0,
+    "top_p": 1
+  },
+  "schema_version": 1,
+  "validation_overall_pass": true
+}

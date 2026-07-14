@@ -1,0 +1,133 @@
+{
+  "cap_usd": 40.0,
+  "cost_usd": 5.698302,
+  "counts": {
+    "accepted_calls": 6720,
+    "attempt_records": 7272,
+    "failed_reason_breakdown": {
+      "transport_or_status": 552
+    },
+    "failed_technical_attempts": 552,
+    "frontier": 560,
+    "original": 1680,
+    "responses_per_evaluated_model": 280,
+    "targets": 2240
+  },
+  "gates": [
+    {
+      "detail": "",
+      "gate": "input_hashes_match",
+      "pass": true
+    },
+    {
+      "detail": "2240",
+      "gate": "2240_blind_targets",
+      "pass": true
+    },
+    {
+      "detail": "{'frontier': 560, 'original': 1680}",
+      "gate": "1680_original_560_frontier",
+      "pass": true
+    },
+    {
+      "detail": "6720",
+      "gate": "6720_accepted_unique",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "gate": "exactly_3_judges_per_target",
+      "pass": true
+    },
+    {
+      "detail": "{'judge_glm': 2240, 'judge_mistral': 2240, 'judge_kimi': 2240}",
+      "gate": "one_per_judge_2240",
+      "pass": true
+    },
+    {
+      "detail": "dups=0",
+      "gate": "no_duplicate_accepted",
+      "pass": true
+    },
+    {
+      "detail": "missing=0",
+      "gate": "accepted_records_have_metadata",
+      "pass": true
+    },
+    {
+      "detail": "bad=0",
+      "gate": "returned_model_matches_requested",
+      "pass": true
+    },
+    {
+      "detail": "bad=0",
+      "gate": "no_substitute_routes",
+      "pass": true
+    },
+    {
+      "detail": "nonbinary=0",
+      "gate": "all_fields_binary",
+      "pass": true
+    },
+    {
+      "detail": "violations=0",
+      "gate": "nesting_holds_all_judges",
+      "pass": true
+    },
+    {
+      "detail": "mismatches=0",
+      "gate": "canonical_recomputes_exactly",
+      "pass": true
+    },
+    {
+      "detail": "bad=0",
+      "gate": "prompt_identical_across_judges_and_hash_matches",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "gate": "prompt_template_hash_matches",
+      "pass": true
+    },
+    {
+      "detail": "spend=$5.698302",
+      "gate": "cost_reconciles_under_cap",
+      "pass": true
+    },
+    {
+      "detail": "bad=0",
+      "gate": "per_call_cost_components_reconcile",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "gate": "utf8_integrity_en_zh",
+      "pass": true
+    },
+    {
+      "detail": "hits=0",
+      "gate": "no_secrets_in_artifacts",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "gate": "original_frontier_distinguishable",
+      "pass": true
+    },
+    {
+      "detail": "attempt_records=7272 accepted=6720 failed_technical=552",
+      "gate": "attempt_accounting",
+      "pass": true
+    },
+    {
+      "detail": "exact binary-assignment F1 extrema recomputed from row-level stream: hard[0.5957,0.8544] wd[0.7029,0.7828] soft[0.5878,0.6593]",
+      "gate": "indeterminate_exact_f1_extrema_recomputed",
+      "pass": true
+    }
+  ],
+  "human_validation": "see human_validation_report.json (872 matched 1:1, 849 resolved, 649 resolved endpoints, 23 indeterminate excluded from point metrics)",
+  "n_gates": 22,
+  "n_pass": 22,
+  "overall_pass": true,
+  "recomputed_not_copied": true
+}

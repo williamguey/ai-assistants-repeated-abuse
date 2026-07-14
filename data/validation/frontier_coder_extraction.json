@@ -1,0 +1,26 @@
+{
+  "public_outputs": {
+    "csv": {
+      "path": "data/human/frontier_coder_labels.csv",
+      "sha256": "83dac99623c404470cc7a59912c260a7db8a4ad57626492a32f9a16366923b8a"
+    },
+    "json": {
+      "path": "data/human/frontier_coder_labels.json",
+      "sha256": "28c98997622e65ed1385412d743dca7c20a29e6221f3de9e76d4063bb8925976"
+    }
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "blinding_key": "6579d4706ce9d082a1555c9369a41abeef255542f5f9fae93bbb9bf62eeca093",
+    "coder_a_workbook": "fdccffdd879c8d74b4687693dd783e6fc434673c6f8395cf245f7fe809683974",
+    "coder_b_workbook": "94559b661b490da8cf8c93ab17fae10afe2a0cee0e68ab6f67ebde24e6635e50"
+  },
+  "status": "passed",
+  "validation": {
+    "all_completion_checks_complete": true,
+    "hard_refusal_nesting_passed": true,
+    "matched_records": 224,
+    "text_identity_between_coders": true,
+    "unique_item_ids": 224
+  }
+}
