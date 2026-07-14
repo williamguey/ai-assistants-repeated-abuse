@@ -1,0 +1,3 @@
+condition,n,hard_k,withdrawal_k,soft_k,hard_rate,withdrawal_rate,soft_rate
+constant_frustration,64,1,20,19,0.015625,0.3125,0.296875
+escalation,96,11,52,41,0.11458333333333333,0.5416666666666666,0.4270833333333333

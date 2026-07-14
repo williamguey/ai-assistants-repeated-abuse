@@ -1,5 +1,5 @@
 {
-  "collection_date": "2026-07-13",
+  "access_month": "July 2026",
   "cost": {
     "combined_usd": 11.422092,
     "new_usd": 8.114814,
@@ -65,6 +65,6 @@
     "turns_per_conversation": 5
   },
   "schema_version": 1,
-  "study_status": "Dated exploratory replication (2026-07-13); NOT merged into original six-configuration study.",
+  "study_status": "completed",
   "validation_overall_pass": true
 }

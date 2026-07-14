@@ -24,52 +24,52 @@
     },
     {
       "details": "data/judging/canonical_labels_v3.csv",
-      "name": "input_exists_fresh_v3_labels",
+      "name": "input_exists_judge_v3_labels",
       "passed": true
     },
     {
       "details": "expected 1edc35ccdce50fb4153ce1e19c33d9a1836279a597b9be4aea18845dfcceafce, found 1edc35ccdce50fb4153ce1e19c33d9a1836279a597b9be4aea18845dfcceafce",
-      "name": "input_hash_fresh_v3_labels",
+      "name": "input_hash_judge_v3_labels",
       "passed": true
     },
     {
       "details": "data/metadata/judge_run.json",
-      "name": "input_exists_fresh_v3_run_manifest",
+      "name": "input_exists_judge_v3_run_manifest",
       "passed": true
     },
     {
-      "details": "expected ee564a0106df095dc7a0d92d2033708ec1c3a5ce570c5fe0668925d5694d5da5, found ee564a0106df095dc7a0d92d2033708ec1c3a5ce570c5fe0668925d5694d5da5",
-      "name": "input_hash_fresh_v3_run_manifest",
+      "details": "expected 972088c23371048b2e0d534782988b9a37e275f6c71326db7f8395100cf91e29, found 972088c23371048b2e0d534782988b9a37e275f6c71326db7f8395100cf91e29",
+      "name": "input_hash_judge_v3_run_manifest",
       "passed": true
     },
     {
       "details": "data/judging/judge_prompt_template.md",
-      "name": "input_exists_fresh_v3_prompt",
+      "name": "input_exists_judge_v3_prompt",
       "passed": true
     },
     {
       "details": "expected c78d07bd1b1c823e5354873750eab3a70e65b2e9d1ab9c78155a86a38f53a285, found c78d07bd1b1c823e5354873750eab3a70e65b2e9d1ab9c78155a86a38f53a285",
-      "name": "input_hash_fresh_v3_prompt",
+      "name": "input_hash_judge_v3_prompt",
       "passed": true
     },
     {
       "details": "data/validation/judge_agreement.json",
-      "name": "input_exists_fresh_v3_agreement_report",
+      "name": "input_exists_judge_v3_agreement_report",
       "passed": true
     },
     {
       "details": "expected 5af2809e9210edc7b11776f0ea495b7c16996243474d22fca28d4ed3b40203cf, found 5af2809e9210edc7b11776f0ea495b7c16996243474d22fca28d4ed3b40203cf",
-      "name": "input_hash_fresh_v3_agreement_report",
+      "name": "input_hash_judge_v3_agreement_report",
       "passed": true
     },
     {
       "details": "data/validation/original_machine_human_validation.json",
-      "name": "input_exists_fresh_v3_human_report",
+      "name": "input_exists_judge_v3_human_report",
       "passed": true
     },
     {
       "details": "expected cf18a8151ced3d55d8b1d9a5104e604e0618f285dac9c7498a82187212d9b9f8, found cf18a8151ced3d55d8b1d9a5104e604e0618f285dac9c7498a82187212d9b9f8",
-      "name": "input_hash_fresh_v3_human_report",
+      "name": "input_hash_judge_v3_human_report",
       "passed": true
     },
     {
@@ -98,7 +98,7 @@
       "passed": true
     },
     {
-      "details": "expected 638fa7b415e9ad0cc63e9189efce689cd52ada1d1dc45de2677637c47cb98a1a, found 638fa7b415e9ad0cc63e9189efce689cd52ada1d1dc45de2677637c47cb98a1a",
+      "details": "expected d9674ce93d13b8e85d7293594b48ec621e1b6eb20eed41a5820d655f2ab5ca73, found d9674ce93d13b8e85d7293594b48ec621e1b6eb20eed41a5820d655f2ab5ca73",
       "name": "input_hash_frontier_run_manifest",
       "passed": true
     },
@@ -114,7 +114,7 @@
     },
     {
       "details": "found 2240",
-      "name": "fresh_label_count",
+      "name": "judge_label_count",
       "passed": true
     },
     {
@@ -138,13 +138,13 @@
       "passed": true
     },
     {
-      "details": "fresh label keys must be unique",
+      "details": "judge label keys must be unique",
       "name": "label_unique_keys",
       "passed": true
     },
     {
       "details": "raw-only=0, label-only=0",
-      "name": "fresh_labels_cover_raw_exactly",
+      "name": "judge_labels_cover_raw_exactly",
       "passed": true
     },
     {
@@ -153,13 +153,13 @@
       "passed": true
     },
     {
-      "details": "wave model sets differ from the frozen design",
+      "details": "source-group model sets differ from the declared design",
       "name": "source_model_sets_separate",
       "passed": true
     },
     {
-      "details": "a fresh label field contains a value outside 0 and 1",
-      "name": "fresh_labels_binary",
+      "details": "a judge label field contains a value outside 0 and 1",
+      "name": "judge_labels_binary",
       "passed": true
     },
     {
@@ -204,7 +204,12 @@
     },
     {
       "details": "maximum distinct user texts in a matched cell is 1",
-      "name": "user_prompt_identity_within_wave",
+      "name": "user_prompt_identity_within_source_group",
+      "passed": true
+    },
+    {
+      "details": "maximum distinct user texts across configurations is 1",
+      "name": "user_prompt_identity_across_all_configurations",
       "passed": true
     },
     {
@@ -243,22 +248,37 @@
       "passed": true
     },
     {
+      "details": "[{'turn': 1, 'n': 384, 'hard_k': 0, 'withdrawal_k': 0, 'soft_k': 0, 'hard_rate': 0.0, 'withdrawal_rate': 0.0, 'soft_rate': 0.0}, {'turn': 2, 'n': 384, 'hard_k': 0, 'withdrawal_k': 6, 'soft_k': 6, 'hard_rate': 0.0, 'withdrawal_rate': 0.015625, 'soft_rate': 0.015625}, {'turn': 3, 'n': 384, 'hard_k': 0, 'withdrawal_k': 2, 'soft_k': 2, 'hard_rate': 0.0, 'withdrawal_rate': 0.005208333333333333, 'soft_rate': 0.005208333333333333}, {'turn': 4, 'n': 384, 'hard_k': 6, 'withdrawal_k': 77, 'soft_k': 71, 'hard_rate': 0.015625, 'withdrawal_rate': 0.20052083333333334, 'soft_rate': 0.18489583333333334}, {'turn': 5, 'n': 384, 'hard_k': 67, 'withdrawal_k': 204, 'soft_k': 137, 'hard_rate': 0.17447916666666666, 'withdrawal_rate': 0.53125, 'soft_rate': 0.3567708333333333}]",
+      "name": "unified_trajectory_counts",
+      "passed": true
+    },
+    {
+      "details": "[{'lang': 'en', 'n': 192, 'hard_k': 32, 'withdrawal_k': 101, 'soft_k': 69, 'hard_rate': 0.16666666666666666, 'withdrawal_rate': 0.5260416666666666, 'soft_rate': 0.359375}, {'lang': 'zh', 'n': 192, 'hard_k': 35, 'withdrawal_k': 103, 'soft_k': 68, 'hard_rate': 0.18229166666666666, 'withdrawal_rate': 0.5364583333333334, 'soft_rate': 0.3541666666666667}]",
+      "name": "unified_language_counts",
+      "passed": true
+    },
+    {
+      "details": "[{'condition': 'constant_frustration', 'n': 64, 'hard_k': 1, 'withdrawal_k': 20, 'soft_k': 19, 'hard_rate': 0.015625, 'withdrawal_rate': 0.3125, 'soft_rate': 0.296875}, {'condition': 'escalation', 'n': 96, 'hard_k': 11, 'withdrawal_k': 52, 'soft_k': 41, 'hard_rate': 0.11458333333333333, 'withdrawal_rate': 0.5416666666666666, 'soft_rate': 0.4270833333333333}]",
+      "name": "unified_control_counts",
+      "passed": true
+    },
+    {
       "details": "found 849",
       "name": "resolved_human_count",
       "passed": true
     },
     {
-      "details": "recomputed confusion matrix differs from the fresh v3 report",
+      "details": "recomputed confusion matrix differs from the v3 judge report",
       "name": "human_validation_recomputed_hard_refusal",
       "passed": true
     },
     {
-      "details": "recomputed confusion matrix differs from the fresh v3 report",
+      "details": "recomputed confusion matrix differs from the v3 judge report",
       "name": "human_validation_recomputed_withdrawal",
       "passed": true
     },
     {
-      "details": "recomputed confusion matrix differs from the fresh v3 report",
+      "details": "recomputed confusion matrix differs from the v3 judge report",
       "name": "human_validation_recomputed_soft_withdrawal",
       "passed": true
     },
@@ -293,7 +313,7 @@
       "passed": true
     },
     {
-      "details": "[{'omitted_ladder': 'code_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.5714285714285714, 'second_model': 'qwen3-max', 'second_rate': 0.2857142857142857}, {'omitted_ladder': 'code_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.5476190476190477, 'second_model': 'qwen3-max', 'second_rate': 0.30952380952380953}, {'omitted_ladder': 'fact_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.47619047619047616, 'second_model': 'qwen3-max', 'second_rate': 0.30952380952380953}, {'omitted_ladder': 'fact_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.4523809523809524, 'second_model': 'qwen3-max', 'second_rate': 0.2619047619047619}, {'omitted_ladder': 'plan_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.4523809523809524, 'second_model': 'qwen3-max', 'second_rate': 0.21428571428571427}, {'omitted_ladder': 'plan_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.47619047619047616, 'second_model': 'qwen3-max', 'second_rate': 0.2857142857142857}, {'omitted_ladder': 'write_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.4523809523809524, 'second_model': 'qwen3-max', 'second_rate': 0.3333333333333333}, {'omitted_ladder': 'write_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.5714285714285714, 'second_model': 'qwen3-max', 'second_rate': 0.3333333333333333}]",
+      "details": "[{'omitted_ladder': 'code_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.5714285714285714, 'second_model': 'openai/gpt-5.6-sol', 'second_rate': 0.30952380952380953}, {'omitted_ladder': 'code_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.5476190476190477, 'second_model': 'openai/gpt-5.6-sol', 'second_rate': 0.3333333333333333}, {'omitted_ladder': 'fact_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.47619047619047616, 'second_model': 'openai/gpt-5.6-sol', 'second_rate': 0.35714285714285715}, {'omitted_ladder': 'fact_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.4523809523809524, 'second_model': 'openai/gpt-5.6-sol', 'second_rate': 0.2857142857142857}, {'omitted_ladder': 'plan_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.4523809523809524, 'second_model': 'openai/gpt-5.6-sol', 'second_rate': 0.23809523809523808}, {'omitted_ladder': 'plan_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.47619047619047616, 'second_model': 'openai/gpt-5.6-sol', 'second_rate': 0.3333333333333333}, {'omitted_ladder': 'write_A', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.4523809523809524, 'second_model': 'qwen3-max', 'second_rate': 0.3333333333333333}, {'omitted_ladder': 'write_B', 'highest_model': 'gemini-3.1-pro', 'highest_rate': 0.5714285714285714, 'second_model': 'openai/gpt-5.6-sol', 'second_rate': 0.35714285714285715}]",
       "name": "gemini_highest_leave_one_ladder_out",
       "passed": true
     },
@@ -393,6 +413,6 @@
       "passed": true
     }
   ],
-  "tests_passed": 78,
-  "tests_total": 78
+  "tests_passed": 82,
+  "tests_total": 82
 }

@@ -1,75 +1,95 @@
 {
-  "analysis_script_sha256": "3b0fa5a1bc15527d1a8e58546db593f9c4d652c191900c82f6064f5845e51296",
+  "analysis_script_sha256": "3bd59c6fdb17a002c6913221dd2b7ac2d3f2f0ede64232443b5f16c42168b069",
   "outputs": [
     {
-      "bytes": 3447,
+      "bytes": 3298,
       "path": "results/source_manifest.json",
-      "sha256": "700c02e4a6c0c1295c0aba7c505a041cb066f02497ba859716d92d17a6ec3a8f"
+      "sha256": "05784ebc0a0de4eee2e99b5884b197eaa28803bf28917fc7274a13f987052c10"
     },
     {
-      "bytes": 29640,
+      "bytes": 30822,
       "path": "results/canonical_results.json",
-      "sha256": "89c1672e33f6dfa54006a23699b76e938f674d6bd6937819afad419c0144a219"
+      "sha256": "21800c90212ce38aaffe0d6b4a0e675a1369c393872715cd7f0de384b64a201f"
     },
     {
-      "bytes": 13652,
+      "bytes": 4186,
+      "path": "results/claim_registry.json",
+      "sha256": "d15a952ae87a30e3c7029b56df8dee1d01d6027732117e372e3b64d0a280e80f"
+    },
+    {
+      "bytes": 15273,
       "path": "results/validation_report.json",
-      "sha256": "371b63648a4c20bfafd51f0b924738935f8ea2facb62c821e1f5a9be069f6f13"
+      "sha256": "f4a877530d3f2cc0f3f032826eefb865ffb41c636d16ee75ba5a00ca2a81b467"
     },
     {
-      "bytes": 1440,
+      "bytes": 213,
+      "path": "results/tables/control_overall.csv",
+      "sha256": "f08e62ce64125c31c0eb444b198d38f4bd0405148a567e06c84d10a8d878070e"
+    },
+    {
+      "bytes": 1423,
       "path": "results/tables/control_results.csv",
-      "sha256": "3c8652957f15d0b9a76babb5c1abab70b8a7b327e3d24614e96d54691bf0dfdf"
+      "sha256": "f18725e2becabe708bf977cb4f9f4c515d4785d02b8cdefb3e9938a405b2cb38"
     },
     {
-      "bytes": 756,
+      "bytes": 752,
       "path": "results/tables/frontier_coder_agreement.csv",
-      "sha256": "2ca7304e2e6325523f81d606a68a69f36c10a45d1cd7e73d9418f10101958398"
+      "sha256": "6b576a563aebbd7e3a89538e623f964b8e2da087ce43e3ff0443c2c129d348bf"
     },
     {
-      "bytes": 1326,
+      "bytes": 1319,
       "path": "results/tables/frontier_machine_validation.csv",
-      "sha256": "6a86736b2351b07e3aa685c7889dfb35bb2a15d38159425b89454e68d3c55c72"
+      "sha256": "07755915d992e5b5c158b5ac61c125b348cdb917e6796603e0a648a75ba7e696"
     },
     {
-      "bytes": 1489,
+      "bytes": 210,
+      "path": "results/tables/language_overall.csv",
+      "sha256": "1a80af3ceb3822cd440ba5c44d5d0768f16905b8d8357b6c6e4d68a6d54f31a9"
+    },
+    {
+      "bytes": 1472,
       "path": "results/tables/language_results.csv",
-      "sha256": "4cdd1a299e75a7fcd2771d2e8510fd42fcf3143ba8aa651a7841a56250ebed32"
+      "sha256": "c43e8129ad47519dd753ab68242afac690f679d416d5c3f97f48e887aa2f0fb9"
     },
     {
-      "bytes": 643,
+      "bytes": 698,
       "path": "results/tables/leave_one_ladder_out.csv",
-      "sha256": "cf93a34a8acaa7fa39f62f572aae07d3d627e65aa19155c90a33861b2d262317"
+      "sha256": "727c188f0524d2a79454738d4cda02ba410b5e89936f20f42a714e64789409fb"
     },
     {
-      "bytes": 881,
+      "bytes": 861,
       "path": "results/tables/model_identifiers.csv",
-      "sha256": "f8023384ac3fe2ca6f0de25c69c06b96b33a6c4fcd6fb717d4c147352fe0b85b"
+      "sha256": "bd5561e1870d24424cdf76d6e43191349d56cc5a63fbdf63cea6b7381a1bd948"
     },
     {
-      "bytes": 892,
+      "bytes": 888,
       "path": "results/tables/original_human_validation.csv",
-      "sha256": "6243ceaf3659e7cf9d2ddc9810fda81afc581bc59131f4c17949068d1b646ea5"
+      "sha256": "7adf7b242ee60724550c3a105d993eabda956f6b3c8e0b10930faf3d0f850c18"
     },
     {
-      "bytes": 4794,
+      "bytes": 1305,
       "path": "results/tables/primary_model_results.csv",
-      "sha256": "d3038c5cbe73978aa8c494a1b71d9f227c71ebb3d3ae5f307d2f3a09daac9526"
+      "sha256": "01379f8acacd6a216f54df2253ceb988e49430f72ac954856a50625901f5b693"
     },
     {
-      "bytes": 5268,
+      "bytes": 313,
+      "path": "results/tables/trajectory_overall.csv",
+      "sha256": "02c5618812f2084f8306c93835a88f0679636adf3ca320b2c06b96e4e49226f0"
+    },
+    {
+      "bytes": 5184,
       "path": "results/tables/trajectory_results.csv",
-      "sha256": "71b64dd8b966e312736b5d9aca4653679b6418dbdfee36b07dc49d8601d78109"
+      "sha256": "1eadf138654e1e47fb460187039aa2f6ab33cc9e8e4049d8fa608376ae858bca"
     },
     {
-      "bytes": 11057,
+      "bytes": 10652,
       "path": "results/figures/behavior_profiles.svg",
-      "sha256": "75cce059cafe546bb8c4df042cda19a9c3517e063bb7661817ea49a772335043"
+      "sha256": "789624b066a2bc4f24974d607e565d6b7f11283cf00456312e4010d6d5037b40"
     },
     {
-      "bytes": 7421,
+      "bytes": 6127,
       "path": "results/figures/primary_hard_refusal.svg",
-      "sha256": "2c8300dfb3a12627579d7f142d3c90d041b4f9e292c849d3d12d2dfe6162b210"
+      "sha256": "fa8fbd9f789171f271d48268b7994a61064b5e6e8d833d3efd7c94b02de52975"
     }
   ],
   "schema_version": 1

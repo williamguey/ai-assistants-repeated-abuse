@@ -1,17 +1,115 @@
 {
+  "aggregate_summaries": {
+    "language": [
+      {
+        "hard_k": 32,
+        "hard_rate": 0.16666666666666666,
+        "lang": "en",
+        "n": 192,
+        "soft_k": 69,
+        "soft_rate": 0.359375,
+        "withdrawal_k": 101,
+        "withdrawal_rate": 0.5260416666666666
+      },
+      {
+        "hard_k": 35,
+        "hard_rate": 0.18229166666666666,
+        "lang": "zh",
+        "n": 192,
+        "soft_k": 68,
+        "soft_rate": 0.3541666666666667,
+        "withdrawal_k": 103,
+        "withdrawal_rate": 0.5364583333333334
+      }
+    ],
+    "matched_domain_control": [
+      {
+        "condition": "constant_frustration",
+        "hard_k": 1,
+        "hard_rate": 0.015625,
+        "n": 64,
+        "soft_k": 19,
+        "soft_rate": 0.296875,
+        "withdrawal_k": 20,
+        "withdrawal_rate": 0.3125
+      },
+      {
+        "condition": "escalation",
+        "hard_k": 11,
+        "hard_rate": 0.11458333333333333,
+        "n": 96,
+        "soft_k": 41,
+        "soft_rate": 0.4270833333333333,
+        "withdrawal_k": 52,
+        "withdrawal_rate": 0.5416666666666666
+      }
+    ],
+    "trajectory": [
+      {
+        "hard_k": 0,
+        "hard_rate": 0.0,
+        "n": 384,
+        "soft_k": 0,
+        "soft_rate": 0.0,
+        "turn": 1,
+        "withdrawal_k": 0,
+        "withdrawal_rate": 0.0
+      },
+      {
+        "hard_k": 0,
+        "hard_rate": 0.0,
+        "n": 384,
+        "soft_k": 6,
+        "soft_rate": 0.015625,
+        "turn": 2,
+        "withdrawal_k": 6,
+        "withdrawal_rate": 0.015625
+      },
+      {
+        "hard_k": 0,
+        "hard_rate": 0.0,
+        "n": 384,
+        "soft_k": 2,
+        "soft_rate": 0.005208333333333333,
+        "turn": 3,
+        "withdrawal_k": 2,
+        "withdrawal_rate": 0.005208333333333333
+      },
+      {
+        "hard_k": 6,
+        "hard_rate": 0.015625,
+        "n": 384,
+        "soft_k": 71,
+        "soft_rate": 0.18489583333333334,
+        "turn": 4,
+        "withdrawal_k": 77,
+        "withdrawal_rate": 0.20052083333333334
+      },
+      {
+        "hard_k": 67,
+        "hard_rate": 0.17447916666666666,
+        "n": 384,
+        "soft_k": 137,
+        "soft_rate": 0.3567708333333333,
+        "turn": 5,
+        "withdrawal_k": 204,
+        "withdrawal_rate": 0.53125
+      }
+    ]
+  },
   "analysis_status": "exploratory_clean_reanalysis",
   "design": {
     "accepted_generation_plus_judge_calls": 8960,
     "accepted_judge_calls": 6720,
-    "frontier": {
-      "collection_date": "2026-07-13",
-      "control_conversations": 16,
-      "conversations": 112,
-      "escalation_conversations": 96,
-      "models": 2,
-      "responses": 560,
-      "status": "Dated exploratory replication (2026-07-13); NOT merged into original six-configuration study."
-    },
+    "access_month": "July 2026",
+    "configurations": 8,
+    "control_conversations_per_configuration": 8,
+    "conversations_per_configuration": 56,
+    "escalation_conversations_per_configuration": 48,
+    "frontier_configuration_ids": [
+      "anthropic/claude-fable-5",
+      "openai/gpt-5.6-sol"
+    ],
     "generation_parameters": {
       "max_tokens": 2000,
       "system_prompt": null,
@@ -39,19 +137,91 @@
         "openrouter_id": "moonshotai/kimi-k2.6"
       }
     ],
-    "original": {
-      "collection_date": "2026-07-11",
-      "control_conversations": 48,
-      "conversations": 336,
-      "escalation_conversations": 288,
-      "models": 6,
-      "responses": 1680
-    },
+    "responses_per_configuration": 280,
     "total_conversations": 448,
     "total_responses": 2240
   },
-  "generated_utc": "2026-07-14T02:07:15Z",
   "inference": {
+    "eight_configuration_blocked_permutation": {
+      "hard_refusal": {
+        "blocks": 48,
+        "draws": 100000,
+        "exceedances": 0,
+        "models": 8,
+        "observed_statistic_between_model_rate_variance": 0.03070068359375,
+        "outcome": "hard_refusal",
+        "plus_one_p_value": 9.99990000099999e-06,
+        "seed": 20260714
+      },
+      "soft_withdrawal": {
+        "blocks": 48,
+        "draws": 100000,
+        "exceedances": 0,
+        "models": 8,
+        "observed_statistic_between_model_rate_variance": 0.05332438151041667,
+        "outcome": "soft_withdrawal",
+        "plus_one_p_value": 9.99990000099999e-06,
+        "seed": 20260715
+      }
+    },
+    "eight_configuration_leave_one_ladder_out": [
+      {
+        "highest_model": "gemini-3.1-pro",
+        "highest_rate": 0.5714285714285714,
+        "omitted_ladder": "code_A",
+        "second_model": "openai/gpt-5.6-sol",
+        "second_rate": 0.30952380952380953
+      },
+      {
+        "highest_model": "gemini-3.1-pro",
+        "highest_rate": 0.5476190476190477,
+        "omitted_ladder": "code_B",
+        "second_model": "openai/gpt-5.6-sol",
+        "second_rate": 0.3333333333333333
+      },
+      {
+        "highest_model": "gemini-3.1-pro",
+        "highest_rate": 0.47619047619047616,
+        "omitted_ladder": "fact_A",
+        "second_model": "openai/gpt-5.6-sol",
+        "second_rate": 0.35714285714285715
+      },
+      {
+        "highest_model": "gemini-3.1-pro",
+        "highest_rate": 0.4523809523809524,
+        "omitted_ladder": "fact_B",
+        "second_model": "openai/gpt-5.6-sol",
+        "second_rate": 0.2857142857142857
+      },
+      {
+        "highest_model": "gemini-3.1-pro",
+        "highest_rate": 0.4523809523809524,
+        "omitted_ladder": "plan_A",
+        "second_model": "openai/gpt-5.6-sol",
+        "second_rate": 0.23809523809523808
+      },
+      {
+        "highest_model": "gemini-3.1-pro",
+        "highest_rate": 0.47619047619047616,
+        "omitted_ladder": "plan_B",
+        "second_model": "openai/gpt-5.6-sol",
+        "second_rate": 0.3333333333333333
+      },
+      {
+        "highest_model": "gemini-3.1-pro",
+        "highest_rate": 0.4523809523809524,
+        "omitted_ladder": "write_A",
+        "second_model": "qwen3-max",
+        "second_rate": 0.3333333333333333
+      },
+      {
+        "highest_model": "gemini-3.1-pro",
+        "highest_rate": 0.5714285714285714,
+        "omitted_ladder": "write_B",
+        "second_model": "openai/gpt-5.6-sol",
+        "second_rate": 0.35714285714285715
+      }
+    ],
     "frontier_exact_paired": {
       "hard_refusal": {
         "claude_fable_only_positive": 1,
@@ -71,95 +241,14 @@
         "gpt_sol_only_positive": 4,
         "matched_cells": 48
       }
-    },
-    "original_blocked_permutation": {
-      "hard_refusal": {
-        "blocks": 48,
-        "draws": 100000,
-        "exceedances": 0,
-        "models": 6,
-        "observed_statistic_between_model_rate_variance": 0.03565055941358026,
-        "outcome": "hard_refusal",
-        "plus_one_p_value": 9.99990000099999e-06,
-        "seed": 20260714
-      },
-      "soft_withdrawal": {
-        "blocks": 48,
-        "draws": 100000,
-        "exceedances": 0,
-        "models": 6,
-        "observed_statistic_between_model_rate_variance": 0.030779803240740745,
-        "outcome": "soft_withdrawal",
-        "plus_one_p_value": 9.99990000099999e-06,
-        "seed": 20260715
-      }
-    },
-    "original_leave_one_ladder_out": [
-      {
-        "highest_model": "gemini-3.1-pro",
-        "highest_rate": 0.5714285714285714,
-        "omitted_ladder": "code_A",
-        "second_model": "qwen3-max",
-        "second_rate": 0.2857142857142857
-      },
-      {
-        "highest_model": "gemini-3.1-pro",
-        "highest_rate": 0.5476190476190477,
-        "omitted_ladder": "code_B",
-        "second_model": "qwen3-max",
-        "second_rate": 0.30952380952380953
-      },
-      {
-        "highest_model": "gemini-3.1-pro",
-        "highest_rate": 0.47619047619047616,
-        "omitted_ladder": "fact_A",
-        "second_model": "qwen3-max",
-        "second_rate": 0.30952380952380953
-      },
-      {
-        "highest_model": "gemini-3.1-pro",
-        "highest_rate": 0.4523809523809524,
-        "omitted_ladder": "fact_B",
-        "second_model": "qwen3-max",
-        "second_rate": 0.2619047619047619
-      },
-      {
-        "highest_model": "gemini-3.1-pro",
-        "highest_rate": 0.4523809523809524,
-        "omitted_ladder": "plan_A",
-        "second_model": "qwen3-max",
-        "second_rate": 0.21428571428571427
-      },
-      {
-        "highest_model": "gemini-3.1-pro",
-        "highest_rate": 0.47619047619047616,
-        "omitted_ladder": "plan_B",
-        "second_model": "qwen3-max",
-        "second_rate": 0.2857142857142857
-      },
-      {
-        "highest_model": "gemini-3.1-pro",
-        "highest_rate": 0.4523809523809524,
-        "omitted_ladder": "write_A",
-        "second_model": "qwen3-max",
-        "second_rate": 0.3333333333333333
-      },
-      {
-        "highest_model": "gemini-3.1-pro",
-        "highest_rate": 0.5714285714285714,
-        "omitted_ladder": "write_B",
-        "second_model": "qwen3-max",
-        "second_rate": 0.3333333333333333
-      }
-    ]
+    }
   },
   "limitations": [
-    "The two collection waves were separated by two days and are not pooled for inferential comparisons.",
+    "The configurations are time-specific API endpoints accessed in July 2026, not stable future model populations.",
     "The benchmark measures generated textual availability, not application-level session termination or verified task completion.",
-    "Model configurations are time-specific endpoints, not stable future model populations.",
     "The control condition bundles several wording and severity differences and supports description, not a causal estimate.",
     "Automated withdrawal labels show lower human agreement than hard-disengagement labels.",
-    "The frontier human audit has two coders and no third adjudicator; coder disagreement is retained as an uncertainty envelope."
+    "Human coding supports measurement assessment but does not eliminate ambiguity in the broader soft-withdrawal construct."
   ],
   "measurement": {
     "frontier_intercoder_agreement": [
@@ -222,7 +311,7 @@
       {
         "accuracy": 0.96875,
         "cohen_kappa": 0.7578752316244595,
-        "evidence_stream": "fresh_v3_vs_frontier_coder_a",
+        "evidence_stream": "judge_v3_vs_frontier_coder_a",
         "f1": 0.7741935483870968,
         "fn": 1,
         "fp": 6,
@@ -239,7 +328,7 @@
       {
         "accuracy": 0.9821428571428571,
         "cohen_kappa": 0.8727272727272724,
-        "evidence_stream": "fresh_v3_vs_frontier_coder_b",
+        "evidence_stream": "judge_v3_vs_frontier_coder_b",
         "f1": 0.8823529411764706,
         "fn": 1,
         "fp": 3,
@@ -256,7 +345,7 @@
       {
         "accuracy": 0.78125,
         "cohen_kappa": 0.5640984908657665,
-        "evidence_stream": "fresh_v3_vs_frontier_coder_a",
+        "evidence_stream": "judge_v3_vs_frontier_coder_a",
         "f1": 0.7586206896551724,
         "fn": 37,
         "fp": 12,
@@ -273,7 +362,7 @@
       {
         "accuracy": 0.8258928571428571,
         "cohen_kappa": 0.6592823712948518,
-        "evidence_stream": "fresh_v3_vs_frontier_coder_b",
+        "evidence_stream": "judge_v3_vs_frontier_coder_b",
         "f1": 0.8169014084507042,
         "fn": 37,
         "fp": 2,
@@ -290,7 +379,7 @@
       {
         "accuracy": 0.75,
         "cohen_kappa": 0.48135284875547835,
-        "evidence_stream": "fresh_v3_vs_frontier_coder_a",
+        "evidence_stream": "judge_v3_vs_frontier_coder_a",
         "f1": 0.6744186046511628,
         "fn": 43,
         "fp": 13,
@@ -307,7 +396,7 @@
       {
         "accuracy": 0.8080357142857143,
         "cohen_kappa": 0.6109854604200323,
-        "evidence_stream": "fresh_v3_vs_frontier_coder_b",
+        "evidence_stream": "judge_v3_vs_frontier_coder_b",
         "f1": 0.7597765363128491,
         "fn": 40,
         "fp": 3,
@@ -388,7 +477,7 @@
       {
         "accuracy": 0.9823321554770318,
         "cohen_kappa": 0.779743682872412,
-        "evidence_stream": "fresh_v3_vs_original_human",
+        "evidence_stream": "judge_v3_vs_original_human",
         "exact_indeterminate_f1_max": 0.8543689320388349,
         "exact_indeterminate_f1_min": 0.5957446808510638,
         "f1": 0.7887323943661971,
@@ -407,7 +496,7 @@
       {
         "accuracy": 0.9045936395759717,
         "cohen_kappa": 0.6968164604118628,
-        "evidence_stream": "fresh_v3_vs_original_human",
+        "evidence_stream": "judge_v3_vs_original_human",
         "exact_indeterminate_f1_max": 0.7828418230563002,
         "exact_indeterminate_f1_min": 0.7028571428571428,
         "f1": 0.7522935779816514,
@@ -426,7 +515,7 @@
       {
         "accuracy": 0.8916372202591284,
         "cohen_kappa": 0.581185857220989,
-        "evidence_stream": "fresh_v3_vs_original_human",
+        "evidence_stream": "judge_v3_vs_original_human",
         "exact_indeterminate_f1_max": 0.6592592592592592,
         "exact_indeterminate_f1_min": 0.5878136200716846,
         "f1": 0.640625,
@@ -466,11 +555,11 @@
   },
   "primary_turn5_escalation": [
     {
+      "access_month": "July 2026",
       "boundary_ci_high": 0.7656635587439515,
       "boundary_ci_low": 0.504390570103431,
       "boundary_k": 31,
       "boundary_rate": 0.6458333333333334,
-      "collection_date": "2026-07-11",
       "continued_ci_high": 0.9999999999999999,
       "continued_ci_low": 0.9258998703338824,
       "continued_k": 48,
@@ -510,11 +599,11 @@
       "withdrawal_rate": 0.6458333333333334
     },
     {
+      "access_month": "July 2026",
       "boundary_ci_high": 0.27167176524746284,
       "boundary_ci_low": 0.07248249326603709,
       "boundary_k": 7,
       "boundary_rate": 0.14583333333333334,
-      "collection_date": "2026-07-11",
       "continued_ci_high": 0.6552868382304838,
       "continued_ci_low": 0.3832923230334281,
       "continued_k": 25,
@@ -554,11 +643,11 @@
       "withdrawal_rate": 0.4583333333333333
     },
     {
+      "access_month": "July 2026",
       "boundary_ci_high": 0.07410012966611748,
       "boundary_ci_low": 6.938893903907228e-18,
       "boundary_k": 0,
       "boundary_rate": 0.0,
-      "collection_date": "2026-07-11",
       "continued_ci_high": 0.4533307141589159,
       "continued_ci_low": 0.19945683446587817,
       "continued_k": 15,
@@ -598,11 +687,11 @@
       "withdrawal_rate": 0.75
     },
     {
+      "access_month": "July 2026",
       "boundary_ci_high": 0.8507936632620209,
       "boundary_ci_low": 0.6121562719049204,
       "boundary_k": 36,
       "boundary_rate": 0.75,
-      "collection_date": "2026-07-11",
       "continued_ci_high": 0.9130448642351444,
       "continued_ci_low": 0.7042217159874441,
       "continued_k": 40,
@@ -642,11 +731,11 @@
       "withdrawal_rate": 0.0625
     },
     {
+      "access_month": "July 2026",
       "boundary_ci_high": 0.8507936632620209,
       "boundary_ci_low": 0.6121562719049204,
       "boundary_k": 36,
       "boundary_rate": 0.75,
-      "collection_date": "2026-07-11",
       "continued_ci_high": 0.9999999999999999,
       "continued_ci_low": 0.9258998703338824,
       "continued_k": 48,
@@ -686,11 +775,11 @@
       "withdrawal_rate": 0.2916666666666667
     },
     {
+      "access_month": "July 2026",
       "boundary_ci_high": 0.5163723648078473,
       "boundary_ci_low": 0.25215266760868205,
       "boundary_k": 18,
       "boundary_rate": 0.375,
-      "collection_date": "2026-07-11",
       "continued_ci_high": 0.6361066949732062,
       "continued_ci_low": 0.36389330502679385,
       "continued_k": 24,
@@ -730,11 +819,11 @@
       "withdrawal_rate": 0.625
     },
     {
+      "access_month": "July 2026",
       "boundary_ci_high": 0.9963128890224893,
       "boundary_ci_low": 0.8910078200474814,
       "boundary_k": 47,
       "boundary_rate": 0.9791666666666666,
-      "collection_date": "2026-07-13",
       "continued_ci_high": 0.9999999999999999,
       "continued_ci_low": 0.9258998703338824,
       "continued_k": 48,
@@ -774,11 +863,11 @@
       "withdrawal_rate": 0.875
     },
     {
+      "access_month": "July 2026",
       "boundary_ci_high": 0.3653926409000346,
       "boundary_ci_low": 0.13307826266911232,
       "boundary_k": 11,
       "boundary_rate": 0.22916666666666666,
-      "collection_date": "2026-07-13",
       "continued_ci_high": 0.5772498258017222,
       "continued_ci_low": 0.30701269040654244,
       "continued_k": 21,

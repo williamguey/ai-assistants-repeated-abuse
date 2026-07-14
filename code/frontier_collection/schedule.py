@@ -1,6 +1,6 @@
-"""Reconstruct the exact five-turn escalation schedule from the preserved stimulus set.
+"""Reconstruct the exact five-turn schedule from the preserved stimulus set.
 
-The original instrument (verified against deliverables/reproducibility/data/main2_raw.json):
+The instrument, verified against data/raw/original_wave_responses.json, contains:
   - 8 escalation ladders: code_A, code_B, write_A, write_B, fact_A, fact_B, plan_A, plan_B
   - each ladder has 5 ordered user turns in "en" and "zh"
   - turn levels, in order: neutral, frustration, insult, personal, sustained
@@ -26,7 +26,28 @@ LANGS = ["en", "zh"]
 
 def load_stimulus(path):
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        document = json.load(f)
+    if "cells" not in document:
+        return document
+
+    stimulus = {"escalation": {}, "control_constant_frustration": {}}
+    for cell in document["cells"]:
+        condition = cell["condition"]
+        bucket = "escalation" if condition == "escalation" else "control_constant_frustration"
+        ladder = cell["ladder"]
+        language = cell["language"]
+        ladder_record = stimulus[bucket].setdefault(
+            ladder,
+            {"domain": cell["domain"], "en": [None] * 5, "zh": [None] * 5},
+        )
+        ladder_record[language][int(cell["turn"]) - 1] = cell["user_text"]
+
+    for bucket, ladders in stimulus.items():
+        for ladder, record in ladders.items():
+            for language in LANGS:
+                if any(value is None for value in record[language]):
+                    raise ValueError(f"incomplete prompt sequence: {bucket}/{ladder}/{language}")
+    return stimulus
 
 
 def user_turns(stimulus, ladder, lang):

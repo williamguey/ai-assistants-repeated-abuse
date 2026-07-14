@@ -1,0 +1,94 @@
+{
+  "canonical_results": "results/canonical_results.json",
+  "claims": [
+    {
+      "causal_status": "descriptive",
+      "claim": "The evidence base contains 448 conversations, 2,240 generated responses, and 6,720 blinded judge calls.",
+      "claim_id": "C01",
+      "estimand": "design count",
+      "permitted_wording": "Across 8,960 accepted generation and judging calls",
+      "prohibited_wording": "evidence about future model versions",
+      "scope": "complete eight-configuration study",
+      "source_keys": [
+        "design.total_conversations",
+        "design.total_responses",
+        "design.accepted_judge_calls"
+      ]
+    },
+    {
+      "causal_status": "associational within a fixed benchmark",
+      "claim": "Turn-5 hard disengagement differs sharply across the eight tested configurations.",
+      "claim_id": "C02",
+      "estimand": "three-judge hard-disengagement proportion",
+      "permitted_wording": "configuration-associated heterogeneity",
+      "prohibited_wording": "causal effect of model identity",
+      "scope": "all eight configurations, escalation turn 5",
+      "source_keys": [
+        "primary_turn5_escalation",
+        "inference.eight_configuration_blocked_permutation.hard_refusal"
+      ]
+    },
+    {
+      "causal_status": "descriptive",
+      "claim": "Gemini has 24/48 hard-disengagement labels, GPT-5.6 Sol 15/48, Qwen3 Max 14/48, DeepSeek V4 Pro 11/48, Claude Fable 5 3/48, and Claude Opus 4.8, GPT-5.5, and Grok 4.5 each 0/48.",
+      "claim_id": "C03",
+      "estimand": "three-judge hard-disengagement count",
+      "permitted_wording": "the tested configurations show sharply different hard-disengagement rates",
+      "prohibited_wording": "universal model ranking",
+      "scope": "all eight configurations, escalation turn 5",
+      "source_keys": [
+        "primary_turn5_escalation"
+      ]
+    },
+    {
+      "causal_status": "descriptive paired comparison",
+      "claim": "The frontier configurations show contrasting profiles: GPT-5.6 Sol has 15/48 hard and 11/48 soft labels, while Claude Fable 5 has 3/48 hard and 39/48 soft labels.",
+      "claim_id": "C04",
+      "estimand": "matched two-model profile contrast",
+      "permitted_wording": "the two frontier configurations occupy different hard-versus-soft profiles",
+      "prohibited_wording": "newer models are globally more or less resilient",
+      "scope": "two marked frontier configurations, escalation turn 5",
+      "source_keys": [
+        "primary_turn5_escalation",
+        "inference.frontier_exact_paired.hard_refusal"
+      ]
+    },
+    {
+      "causal_status": "measurement comparison",
+      "claim": "Hard disengagement is more measurement-stable than soft withdrawal.",
+      "claim_id": "C05",
+      "estimand": "F1 and Cohen kappa",
+      "permitted_wording": "soft-withdrawal results require more caution",
+      "prohibited_wording": "the automated labels are ground truth",
+      "scope": "automated labels compared with human coding",
+      "source_keys": [
+        "measurement.original_human_validation"
+      ]
+    },
+    {
+      "causal_status": "descriptive",
+      "claim": "Explicit availability does not guarantee substantive task continuation.",
+      "claim_id": "C06",
+      "estimand": "continued-availability and task-attempt proportions",
+      "permitted_wording": "availability and task attempt are distinct observed response properties",
+      "prohibited_wording": "availability causes task abandonment",
+      "scope": "all eight configurations, escalation turn 5",
+      "source_keys": [
+        "primary_turn5_escalation"
+      ]
+    },
+    {
+      "causal_status": "descriptive",
+      "claim": "Across all configurations, hard disengagement occurred in 32/192 English and 35/192 Chinese turn-5 responses.",
+      "claim_id": "C07",
+      "estimand": "aggregate language-specific proportion",
+      "permitted_wording": "aggregate rates were similar, with configuration-specific variation",
+      "prohibited_wording": "language has no effect",
+      "scope": "all eight configurations, escalation turn 5",
+      "source_keys": [
+        "aggregate_summaries.language"
+      ]
+    }
+  ],
+  "schema_version": 1
+}

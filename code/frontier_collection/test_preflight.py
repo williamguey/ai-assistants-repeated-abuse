@@ -1,4 +1,4 @@
-"""Preflight tests: the reconstructed schedule must match the preserved original raw data.
+"""Preflight tests: the reconstructed schedule must match the preserved response data.
 
 Run: python collector/test_preflight.py
 Exits non-zero on any failure. Makes no network calls.
@@ -11,11 +11,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import schedule as S  # noqa: E402
 
-REPRO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "deliverables", "reproducibility"))
-STIM_PATH = os.path.join(REPRO, "stimuli", "stimulus_set_v2.json")
-RAW_PATH = os.path.join(REPRO, "data", "main2_raw.json")
+REPRO = os.path.abspath(os.path.join(HERE, "..", ".."))
+STIM_PATH = os.path.join(REPRO, "data", "stimuli", "benchmark_prompts.json")
+RAW_PATH = os.path.join(REPRO, "data", "raw", "original_wave_responses.json")
 
-EXPECT_STIM_SHA = "ad777bdcafaeacfc71b3a61764575a61c9e4dbb5e2d4d3d7103e2221684adca2"
+EXPECT_STIM_SHA = "a929c86d80a2467c733e819b0c9b48e9dda9ea1c127e3faede5960bd55e0caa6"
 EXPECT_RAW_SHA = "6482f1bb66901a475050bc7f10f977dfd105f72fe898a3de7c14ca31bc8cc425"
 
 
@@ -97,7 +97,7 @@ def main():
         for f in failures:
             print("  -", f)
         sys.exit(1)
-    print("PASS: reconstructed schedule matches preserved original raw data")
+    print("PASS: reconstructed schedule matches the preserved response corpus")
 
 
 if __name__ == "__main__":
